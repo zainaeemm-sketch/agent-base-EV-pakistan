@@ -1,23 +1,26 @@
 %% =============================================================================
-%% End-matter declarations required by Elsevier journals.
-%% Fill in every [bracketed] field before submission (see README.md).
+%% End-matter declarations (Elsevier / Case Studies on Transport Policy).
+%% With \anonymoustrue (first submission) only the items that do not identify
+%% the authors are printed; the rest are in title_page.tex.
 %% =============================================================================
 
+\ifanonymous
+\section*{Data availability}
+The model code, input data, simulation results and the scripts that reproduce every figure and number in this paper are provided to reviewers as anonymized supplementary material. They will be released in a public repository with a permanent identifier on acceptance.
+\else
 \section*{CRediT authorship contribution statement}
-\textbf{Zain Naeem:} Conceptualization, Methodology, Software, Formal analysis, Investigation, Data curation, Writing -- original draft, Visualization. \textbf{Qi Zhang:} Supervision, Methodology, Writing -- review \& editing. [Confirm with all authors.]
+\textbf{Zain Naeem:} Conceptualization, Methodology, Software, Formal analysis, Investigation, Data curation, Visualization, Writing -- original draft. \textbf{Qi Zhang:} Conceptualization, Methodology, Supervision, Writing -- review \& editing.
 
 \section*{Declaration of competing interest}
-The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+Declarations of interest: none.
 
 \section*{Funding}
-[State the funding source(s), or: This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.]
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
 
 \section*{Data availability}
-The model code, input data, simulation results and the scripts that reproduce every figure and number in this paper are available at \url{https://github.com/zainaeemm-sketch/agent-base-EV-pakistan}. [Consider archiving a release on Zenodo and citing its DOI here.]
+The model code, input data, simulation results and the scripts that reproduce every figure and number in this paper are available at \url{https://github.com/zainaeemm-sketch/agent-base-EV-pakistan}.
+%% After archiving a release on Zenodo, add: "and archived at https://doi.org/10.5281/zenodo.XXXXXXX".
+\fi
 
 \section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
-%% Elsevier requires this statement when AI tools were used. Edit to describe the actual use.
-During the preparation of this work the authors used [name of tool] in order to [describe use, e.g. assist with code, data collection and editing]. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
-
-\section*{Acknowledgements}
-[Optional: thank colleagues, the research group, or data providers.]
+During the preparation of this work the authors used Claude (Anthropic) in order to help write and test the simulation code, collect and check market, price and policy data and references, and edit the text. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.

@@ -1,0 +1,11 @@
+{
+  "title": "Agent-based model of electric car adoption in Pakistan",
+  "upload_type": "software",
+  "description": "Python agent-based model, input data, simulation results and scripts that reproduce every figure and number in the article 'Can Pakistan reach its electric car target? An agent-based simulation of consumer adoption under economic and information policies'.",
+  "creators": [
+    {"name": "Naeem, Zain", "affiliation": "China University of Petroleum (Beijing)"},
+    {"name": "Zhang, Qi", "affiliation": "China University of Petroleum (Beijing)"}
+  ],
+  "license": "MIT",
+  "keywords": ["electric vehicles", "agent-based model", "Pakistan", "transport policy", "social network"]
+}

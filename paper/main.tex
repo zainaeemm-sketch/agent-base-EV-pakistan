@@ -30,27 +30,36 @@
 
 \journal{Case Studies on Transport Policy}
 
+%% The journal uses DOUBLE-ANONYMIZED review. Keep \anonymoustrue for the first
+%% submission: author names, affiliations, CRediT, funding and the repository
+%% link are hidden, and they go in title_page.tex (uploaded separately).
+%% Switch to \anonymousfalse for the revised / accepted version.
+\newif\ifanonymous
+\anonymoustrue
+
 \begin{document}
 
 \begin{frontmatter}
 
 \title{Can Pakistan reach its electric car target? An agent-based simulation of consumer adoption under economic and information policies}
 
-%% Confirm authors, order, affiliations and e-mails before submission (README).
+\ifanonymous\else
 \author[cupb]{Zain Naeem\corref{cor1}}
-\ead{[e-mail address]}
+\ead{[your e-mail address]}
 \author[cupb]{Qi Zhang}
-\ead{[e-mail address]}
+\ead{zhangqi@cup.edu.cn}
 \cortext[cor1]{Corresponding author.}
 \affiliation[cupb]{organization={School of Economics and Management, China University of Petroleum (Beijing)},
+            addressline={18 Fuxue Road, Changping District},
             city={Beijing}, postcode={102249}, country={China}}
+\fi
 
 \begin{abstract}
 Pakistan's New Energy Vehicle Policy 2025--30 aims for electric vehicles (EVs) to make up 30\% of new-vehicle sales by 2030, yet battery-electric and plug-in cars accounted for only about 2--3\% of car sales in 2025, and the policy's subsidies target two- and three-wheelers rather than cars. This study asks how far current conditions and alternative policies can move the car market. It builds an agent-based model of car-buying households on a small-world social network. Households compare the total cost of ownership of ten models on sale in late 2026, choose with bounded rationality, and form attitudes towards EVs from their friends and from owners' experience of real-world energy use. The model is calibrated to the observed 2026 EV sales share and run to 2040. Under current conditions, EVs reach \BaseSalesThirty{} of new-car sales in 2030 and \BaseSalesForty{} in 2040. No single lever tested comes close to the 2030 target: a Rs~1 million purchase subsidy gives \SubOneSalesThirty, a petrol price of Rs~458 per litre (the April 2026 peak) \PetrolPeakSalesThirty, and a 15\% levy on petrol cars \LevyFifteenSalesThirty. A package of a Rs~1 million subsidy, capped public charging prices, a 10\% levy, wider home-charging access and information campaigns reaches \PkgFullSalesThirty. Attitudes are pivotal. Rapid uptake erodes support when real energy use disappoints buyers, and online discussion amplifies whichever opinion climate already prevails. Policy should pair car-purchase incentives with charging access, honest consumption labelling and well-targeted information.
 \end{abstract}
 
 \begin{keyword}
-Electric vehicles \sep Agent-based model \sep Social network \sep Policy incentives \sep Pakistan \sep New Energy Vehicle Policy
+Electric vehicle adoption \sep Agent-based model \sep Social network \sep Consumer attitude \sep Policy incentive \sep Pakistan
 \end{keyword}
 
 \end{frontmatter}

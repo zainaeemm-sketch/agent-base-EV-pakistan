@@ -34,7 +34,8 @@ data/                  parameters.csv, vehicles.csv (generated from params.py)
 results/               scenarios.csv, sensitivity.csv, calibration.csv, key_numbers.csv
 figures/               all figures as PDF and PNG
 netlogo/               NetLogo 6.4 port of the model (not used for the results)
-paper/                 the manuscript (Elsevier elsarticle, ready for Overleaf)
+paper/                 the manuscript (Elsevier elsarticle, ready for Overleaf), title page and cover letter
+submission/            files to upload: highlights, graphical abstract, anonymized code for reviewers
 ```
 
 ## Reproduce everything
