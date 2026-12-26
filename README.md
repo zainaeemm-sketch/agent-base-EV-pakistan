@@ -27,7 +27,7 @@ scripts/
   calibrate.py         calibrates the EV barrier xi to the 2026 sales share
   run_scenarios.py     all policy experiments + sensitivity analysis (100 runs each)
   make_figures.py      results figures (figures/fig03-fig12)
-  make_diagrams.py     framework and flowchart (figures/fig01-fig02, needs Graphviz)
+  make_diagrams.py     framework and flowchart (figures/fig01-fig02)
   export_tables.py     data/*.csv, LaTeX tables and paper/generated/numbers.tex
 tests/                 verification (boundary) tests
 data/                  parameters.csv, vehicles.csv (generated from params.py)
@@ -39,7 +39,7 @@ paper/                 the manuscript (Elsevier elsarticle, ready for Overleaf)
 
 ## Reproduce everything
 
-Requires Python 3.10+ and, for the two diagrams, Graphviz.
+Requires Python 3.10+.
 
 ```bash
 pip install -r requirements.txt

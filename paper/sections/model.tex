@@ -76,7 +76,7 @@ EV prices fall by $g=4\%$ a year in real terms until 2035 and by 1\% a year afte
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=0.62\linewidth]{fig02_flowchart}
+  \includegraphics[width=\linewidth]{fig02_flowchart}
   \caption{Yearly schedule of the simulation.}
   \label{fig:flowchart}
 \end{figure}
@@ -85,13 +85,7 @@ EV prices fall by $g=4\%$ a year in real terms until 2035 and by 1\% a year afte
 
 Table~\ref{tab:params} lists all parameters with their sources. Prices, tariffs and the discount rate come from Pakistani data for 2025--26; behavioural parameters come from the literature or are assumptions, and all of them are varied in the sensitivity analysis (Section~\ref{sec:sens}). The willingness to pay for range follows the meta-analysis of \citet{Dimitropoulos2013}, scaled down to Pakistani incomes.
 
-\begin{table}[!htbp]
-\centering
-\caption{Model parameters (baseline values). PKR at late-2026 prices.}
-\label{tab:params}
-\scriptsize
 \input{generated/params_table}
-\end{table}
 
 The constant $\xi$ was calibrated by bisection so that the mean EV share of new-car sales in 2026 across 100 runs equals 2.5\%, the middle of the 2--3\% range implied by industry figures \citep{Reuters2025BYD,APP2025,PAMA2025}. The calibrated value is Rs~\CalibXi{} million, which is large: non-financial barriers are worth roughly half the price of an entry-level EV. This is consistent with survey evidence that Pakistani buyers are interested in EVs but hesitant to buy one \citep{LeeJ2021}, and Section~\ref{sec:sens} shows how results change when $\xi$ is 20\% higher or lower. With these settings, the model reproduces a plausible split of sales across petrol models, with the Suzuki Alto taking nearly a third of purchases.
 
@@ -102,7 +96,7 @@ The model was verified with boundary tests, included in the code repository as a
 Table~\ref{tab:scenarios} lists the experiments. Each changes one or two parameters from the baseline; the last group combines several levers into packages.
 
 \begin{table}[!htbp]
-\centering
+\centering\linespread{1}\selectfont
 \caption{Policy experiments.}
 \label{tab:scenarios}
 \small
