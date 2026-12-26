@@ -6,7 +6,7 @@
 - [ ] **Relationship to prior work.** The attitude mechanism builds on Li, Jiao & Tang (2020) and on Zhang et al. (2022), the supervisor's group's paper. Both are cited where the mechanism is introduced. Make sure the cover letter states clearly what is new: a Pakistan case, 2026 market data, two-way attitudes, calibration, and policy packages tested against the NEV targets.
 - [ ] **Declarations** (`sections/declarations.tex`): CRediT roles, funding, and the generative-AI statement. Elsevier requires the AI statement if AI tools were used for code, data collection or writing.
 - [ ] **Highlights**: upload `highlights.tex`, or a .docx copy, as a separate file.
-- [ ] **References marked `% VERIFY`** in `references.bib`: Zhang2022 (article number, DOI), Maybury2022, Broadbent2018, APP2025 (date). Add DOIs to journal articles where missing.
+- [x] **References checked** (December 2026) against each publisher or source page; the four earlier `% VERIFY` items are resolved. Never put a raw `%` in a .bib field: it truncates the bibliography and turns later citations into "?".
 - [ ] **Check the current Guide for Authors** on the journal website for any change in abstract length (the abstract is 234 words) or other requirements.
 - [ ] **Similarity check.** The text is newly written, but run iThenticate or Turnitin on the compiled PDF before submitting.
 
