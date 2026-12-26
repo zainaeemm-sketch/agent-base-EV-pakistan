@@ -1,0 +1,74 @@
+%% =============================================================================
+%% Case Studies on Transport Policy (Elsevier) -- manuscript
+%% Class: elsarticle (Elsevier's standard LaTeX template, available on Overleaf)
+%% Reference style: Harvard / author-year (elsarticle-harv.bst)
+%%
+%% Every result quoted in the text is a macro from generated/numbers.tex, which
+%% scripts/export_tables.py writes from the simulation output. Regenerate it
+%% (and the figures) after changing the model; do not type numbers by hand.
+%% =============================================================================
+\documentclass[review,12pt,authoryear]{elsarticle}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{lineno}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\graphicspath{{figures/}}
+\linenumbers
+\input{generated/numbers}
+
+\journal{Case Studies on Transport Policy}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Can Pakistan reach its electric car target? An agent-based simulation of consumer adoption under economic and information policies}
+
+%% Confirm authors, order, affiliations and e-mails before submission (README).
+\author[cupb]{Zain Naeem\corref{cor1}}
+\ead{[e-mail address]}
+\author[cupb]{Qi Zhang}
+\ead{[e-mail address]}
+\cortext[cor1]{Corresponding author.}
+\affiliation[cupb]{organization={School of Economics and Management, China University of Petroleum (Beijing)},
+            city={Beijing}, postcode={102249}, country={China}}
+
+\begin{abstract}
+Pakistan's New Energy Vehicle Policy 2025--30 aims for electric vehicles (EVs) to make up 30\% of new-vehicle sales by 2030, yet battery-electric and plug-in cars accounted for only about 2--3\% of car sales in 2025, and the policy's subsidies target two- and three-wheelers rather than cars. This study asks how far current conditions and alternative policies can move the car market. It builds an agent-based model of car-buying households on a small-world social network. Households compare the total cost of ownership of ten models on sale in late 2026, choose with bounded rationality, and form attitudes towards EVs from their friends and from owners' experience of real-world energy use. The model is calibrated to the observed 2026 EV sales share and run to 2040. Under current conditions, EVs reach \BaseSalesThirty{} of new-car sales in 2030 and \BaseSalesForty{} in 2040. No single lever tested comes close to the 2030 target: a Rs~1 million purchase subsidy gives \SubOneSalesThirty, a petrol price of Rs~458 per litre (the April 2026 peak) \PetrolPeakSalesThirty, and a 15\% levy on petrol cars \LevyFifteenSalesThirty. A package of a Rs~1 million subsidy, capped public charging prices, a 10\% levy, wider home-charging access and information campaigns reaches \PkgFullSalesThirty. Attitudes are pivotal. Rapid uptake erodes support when real energy use disappoints buyers, and online discussion amplifies whichever opinion climate already prevails. Policy should pair car-purchase incentives with charging access, honest consumption labelling and well-targeted information.
+\end{abstract}
+
+\begin{keyword}
+Electric vehicles \sep Agent-based model \sep Social network \sep Policy incentives \sep Pakistan \sep New Energy Vehicle Policy
+\end{keyword}
+
+\end{frontmatter}
+
+%% Highlights are submitted as a separate editable file: see highlights.tex
+
+\input{sections/introduction}
+\input{sections/literature}
+\input{sections/context}
+\input{sections/model}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/conclusions}
+\input{sections/declarations}
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{references}
+
+\appendix
+\input{sections/appendix}
+
+\end{document}

@@ -1,0 +1,27 @@
+%% =============================================================================
+\section{Case context: Pakistan's car market and EV policy in 2026}\label{sec:context}
+%% =============================================================================
+
+\subsection{Market}
+
+Pakistan has one of the lowest rates of car ownership in the region, about 11 cars per 1,000 residents in 2026 \citep{Tribune2026}. The market is dominated by small, locally assembled petrol cars. In late 2026 the Suzuki Alto, the cheapest new car, cost Rs~3.0 million ex-factory, and the Suzuki Cultus, Honda City and Toyota Corolla cost Rs~4.1--6.1 million \citep{Suzuki2026,Honda2026,Toyota2026}. Sales recovered strongly after 2024 on lower interest rates and a more stable economy \citep{PAMA2025}. The State Bank of Pakistan's policy rate stood at 11.5\% in September 2026, after a rise of 100 basis points earlier in the year \citep{SBP2026}.
+
+The EV offer widened quickly in 2025--26. BYD, sold through Mega Motor Company, offered the Atto~2 at Rs~7.29 million and the Atto~3 at Rs~8.99 million \citep{BYD2026}. NexGen Auto began local assembly of the Jaecoo J5 BEV at Rs~6.0 million \citep{Jaecoo2026}, and Q-Autos launched the Kaiyi e-Qute~04 at Rs~4.49 million for the 300~km version \citep{Kaiyi2026}. BYD also prepared a local assembly plant near Karachi \citep{Reuters2025BYD}. Table~\ref{tab:vehicles} lists the ten models used in the simulations. They span the price range of the market and include an EV in every segment from small hatchbacks to compact crossovers.
+
+\begin{table}[!htbp]
+\centering
+\caption{Car models in the simulation (ex-factory prices, late 2026). Petrol prices include the 1--3\% levy introduced in July 2025.}
+\label{tab:vehicles}
+\small
+\input{generated/vehicles_table}
+\par\smallskip
+\footnotesize Sources: \citet{Kaiyi2026,Jaecoo2026,BYD2026,Suzuki2026,Honda2026,Toyota2026,Kia2026}. EV energy use is battery capacity divided by rated range; petrol fuel economy is a typical value within the ranges reported by \citet{PakWheels2026}.
+\end{table}
+
+\subsection{Energy prices}
+
+The petrol price is set by the government on the advice of the Oil and Gas Regulatory Authority and includes a petroleum levy and, since July 2025, a climate support levy of Rs~2.5 per litre \citep{Dawn2025petrol}. It was Rs~253 per litre in January 2026, peaked at Rs~458 in early April and stood at about Rs~305 in late December 2026 \citep{Dawn2026petrolJan,ARY2026petrol,OGRA2026}. Households that charge at home pay the national uniform residential tariff, which for unprotected consumers ranges from Rs~33.10 per kWh (201--300 units a month) to Rs~41.78 per kWh above 300 units, before taxes \citep{NEPRA2025b}; we assume Rs~50 per kWh including taxes for a car-owning household. Public charging stations buy electricity at a base tariff of Rs~23.57 per kWh, about Rs~39.70 per kWh including taxes, after NEPRA's 2025 decision \citep{NEPRA2025a}. NEPRA removed the earlier cap on the station operator's margin, and in late 2026 users reported paying Rs~100--150 per kWh at public chargers, prompting calls for a maximum consumer price \citep{PSA2026}.
+
+\subsection{Policy}
+
+The NEV Policy 2025--30 sets a target of 30\% NEV sales by 2030, subsidises electric two- and three-wheelers, and requires charging points in new buildings \citep{MoIP2025,Dawn2025nev}. For cars, its main instruments are indirect: the cheaper electricity tariff for charging stations, reduced duties on EV components, and the levy on new petrol and hybrid cars, which is 1\% for engines up to 1,300~cc, 2\% up to 1,800~cc and 3\% above, while fully electric cars and plug-in hybrids are exempt \citep{Dawn2025levy,PakWheels2025CSL}. There is no purchase subsidy for electric cars. The simulations therefore treat a car purchase subsidy, a cap on public charging prices, a higher levy and wider home-charging access as policy options, not as current policy.

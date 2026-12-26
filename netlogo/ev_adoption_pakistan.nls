@@ -1,0 +1,209 @@
+;; =============================================================================
+;; EV adoption in Pakistan: agent-based model (NetLogo 6.4 port)
+;;
+;; This is a port of the Python reference model in evabm/model.py. The Python
+;; model produced every result in the paper; this NetLogo version follows the
+;; same rules and default parameters so that readers can explore the model
+;; interactively. It has NOT been run by the authors' pipeline: check it
+;; against the Python results (baseline 2026 EV sales share about 2.5%) before
+;; relying on it.
+;;
+;; How to use: open NetLogo 6.4, File > New, paste this code into the Code tab,
+;; add two buttons on the Interface tab ("setup" and "go", the latter set to
+;; "forever"), and press setup then go. Every parameter is set in
+;; `set-parameters`; edit the values there or replace them with sliders.
+;; Requires the bundled `nw` extension.
+;; =============================================================================
+
+extensions [nw]
+
+globals [
+  ;; parameters (see evabm/params.py for sources)
+  n-agents k-neighbours rewire-p
+  init-positive theta theta-neg owner-weight attitude-noise
+  gap-max tolerance init-ev-share
+  budget-median budget-sigma km-median km-sigma
+  home-charging-share home-charge-fraction lifetime-mean lifetime-sd
+  quality-value beta-range range-cap holding-years discount-rate
+  dep-ice dep-ev insurance-rate maint-ice maint-ev no-home-penalty
+  ev-asc logit-scale band-low
+  petrol-price home-elec-price public-charge-price ev-subsidy ice-levy
+  ev-price-decline ev-price-decline-late start-year end-year
+  ;; vehicle table (lists, one entry per model)
+  v-name v-ev? v-price v-range v-eff v-levy
+  ;; outputs
+  year ev-sales-share ev-fleet-share positive-share
+]
+
+turtles-own [
+  budget km home? owns-ev? gap positive? age lifetime
+]
+
+to set-parameters
+  set n-agents 1000  set k-neighbours 6  set rewire-p 0.10
+  set init-positive 0.60  set theta 0.50  set theta-neg 0.50
+  set owner-weight 2.0  set attitude-noise 0.01
+  set gap-max 1.35  set tolerance 1.20  set init-ev-share 0.01
+  set budget-median 5500000  set budget-sigma 0.45
+  set km-median 12000  set km-sigma 0.35
+  set home-charging-share 0.60  set home-charge-fraction 0.90
+  set lifetime-mean 8  set lifetime-sd 2
+  set quality-value 0.70  set beta-range 2000  set range-cap 500
+  set holding-years 8  set discount-rate 0.12
+  set dep-ice 0.08  set dep-ev 0.12  set insurance-rate 0.02
+  set maint-ice 3.0  set maint-ev 1.0  set no-home-penalty 60000
+  set ev-asc 2450000  set logit-scale 500000  set band-low 0.60
+  set petrol-price 305  set home-elec-price 50  set public-charge-price 120
+  set ev-subsidy 0  set ice-levy -1
+  set ev-price-decline 0.04  set ev-price-decline-late 0.01
+  set start-year 2026  set end-year 2040
+  ;; name, EV?, price (PKR), rated range (km), kWh/100km (EV) or km/L (ICE), levy in price
+  set v-name  ["Kaiyi e-Qute 04 300" "Kaiyi e-Qute 04 400" "Jaecoo J5 BEV" "BYD Atto 2" "BYD Atto 3"
+               "Suzuki Alto VXR" "Suzuki Cultus VXR" "Honda City 1.2" "Toyota Corolla 1.6" "Kia Sportage L 2.0"]
+  set v-ev?   [true true true true true false false false false false]
+  set v-price [4490000 5190000 5999000 7290000 8990000 2994861 4089490 4737000 6099000 10499000]
+  set v-range [300 400 405 380 410 600 600 600 600 600]
+  set v-eff   [9.36 9.95 12.22 11.87 12.18 19 16 14 13 11]
+  set v-levy  [0 0 0 0 0 0.01 0.01 0.01 0.02 0.03]
+end
+
+to setup
+  clear-all
+  set-parameters
+  nw:generate-watts-strogatz turtles links n-agents (k-neighbours / 2) rewire-p [
+    set shape "circle" set size 0.6
+  ]
+  layout-circle sort turtles (max-pxcor - 1)
+  ask turtles [
+    set budget budget-median * exp (budget-sigma * random-normal 0 1)
+    set km km-median * exp (km-sigma * random-normal 0 1)
+    set home? (random-float 1 < home-charging-share)
+    set lifetime draw-lifetime
+    set age random-float lifetime
+    set owns-ev? (random-float 1 < init-ev-share)
+    ifelse owns-ev?
+      [ set gap draw-gap  set positive? (gap <= tolerance) ]
+      [ set gap 0  set positive? (random-float 1 < init-positive) ]
+    recolor
+  ]
+  set year start-year
+  reset-ticks
+end
+
+to go
+  if year > end-year [ stop ]
+  update-attitudes
+  buy-cars
+  set ev-fleet-share (count turtles with [owns-ev?]) / n-agents
+  set positive-share (count turtles with [positive?]) / n-agents
+  ask turtles [ recolor ]
+  set year year + 1
+  tick
+end
+
+to-report draw-lifetime
+  report max (list 3 (min (list 15 (random-normal lifetime-mean lifetime-sd))))
+end
+
+to-report draw-gap
+  report 1 + (gap-max - 1) * random-float 1
+end
+
+to recolor
+  set color ifelse-value owns-ev? [ ifelse-value positive? [green] [orange] ]
+                                  [ ifelse-value positive? [sky] [gray] ]
+end
+
+;; ---------------------------------------------------------------- attitudes
+to update-attitudes
+  ;; 1. owners judge their EV by real energy use
+  ask turtles with [owns-ev?] [ set positive? (gap <= tolerance) ]
+  ;; 2. non-owners look at friends (synchronous: compute first, then apply)
+  let new-att []
+  foreach sort turtles [ t ->
+    ask t [
+      let att positive?
+      if not owns-ev? [
+        let w-pos sum [ ifelse-value positive? [ ifelse-value owns-ev? [owner-weight] [1] ] [0] ] of link-neighbors
+        let w-all sum [ ifelse-value owns-ev? [owner-weight] [1] ] of link-neighbors
+        let p ifelse-value (w-all > 0) [ w-pos / w-all ] [ 0 ]
+        let want-pos (p >= theta)
+        let want-neg ((1 - p) >= theta-neg)
+        if (not positive?) and want-pos and (not want-neg) [ set att true ]
+        if positive? and want-neg and (not want-pos) [ set att false ]
+        if random-float 1 < attitude-noise [ set att not att ]
+      ]
+      set new-att lput att new-att
+    ]
+  ]
+  (foreach sort turtles new-att [ [t a] -> ask t [ set positive? a ] ])
+end
+
+;; ---------------------------------------------------------------- prices
+to-report price-of [i]
+  let t year - start-year
+  let t-early min (list t (2035 - start-year))
+  let t-late max (list 0 (t - (2035 - start-year)))
+  let p item i v-price
+  ifelse item i v-ev?
+    [ report p * ((1 - ev-price-decline) ^ t-early) * ((1 - ev-price-decline-late) ^ t-late) ]
+    [ ifelse ice-levy >= 0
+        [ report p / (1 + item i v-levy) * (1 + ice-levy) ]
+        [ report p ] ]
+end
+
+to-report annuity [rho n]
+  report (1 - (1 + rho) ^ (- n)) / rho
+end
+
+;; net utility V = W - TCO - xi*EV (Eqs. 1-5) for the calling household
+to-report utility-of [i]
+  let ev? item i v-ev?
+  let price price-of i
+  let cp price - ifelse-value ev? [ev-subsidy] [0]
+  let elec ifelse-value home?
+    [ home-charge-fraction * home-elec-price + (1 - home-charge-fraction) * public-charge-price ]
+    [ public-charge-price ]
+  let energy ifelse-value ev? [ km * (item i v-eff) / 100 * elec ] [ km / (item i v-eff) * petrol-price ]
+  let annual energy + km * (ifelse-value ev? [maint-ev] [maint-ice]) + insurance-rate * price
+  if ev? and not home? [ set annual annual + no-home-penalty ]
+  let resale price * (1 - ifelse-value ev? [dep-ev] [dep-ice]) ^ holding-years
+  let tco cp + annual * annuity discount-rate holding-years - resale / ((1 + discount-rate) ^ holding-years)
+  let wtp quality-value * (item i v-price) + beta-range * min (list (item i v-range) range-cap)
+  report wtp - tco - ifelse-value ev? [ev-asc] [0]
+end
+
+;; ---------------------------------------------------------------- purchases
+to buy-cars
+  let n-bought 0
+  let n-ev 0
+  ask turtles [
+    set age age + 1
+    if age >= lifetime [
+      let ids filter [ i -> (price-of i - ifelse-value (item i v-ev?) [ev-subsidy] [0]) <= budget
+                            and (positive? or not item i v-ev?) ] range length v-name
+      ifelse empty? ids [
+        ;; cannot afford a new car it would consider: buys a used petrol car
+        set owns-ev? false
+      ] [
+        let band filter [ i -> (price-of i - ifelse-value (item i v-ev?) [ev-subsidy] [0]) >= band-low * budget ] ids
+        if not empty? band [ set ids band ]
+        let us map [ i -> utility-of i / logit-scale ] ids
+        let umax max us
+        let ws map [ u -> exp (u - umax) ] us
+        let r random-float sum ws
+        let k 0
+        let acc item 0 ws
+        while [ acc < r and k < length ws - 1 ] [ set k k + 1  set acc acc + item k ws ]
+        let choice item k ids
+        set owns-ev? item choice v-ev?
+        if owns-ev? [ set gap draw-gap ]
+        set n-bought n-bought + 1
+        if owns-ev? [ set n-ev n-ev + 1 ]
+      ]
+      set age 0
+      set lifetime draw-lifetime
+    ]
+  ]
+  set ev-sales-share ifelse-value (n-bought > 0) [ n-ev / n-bought ] [ 0 ]
+end

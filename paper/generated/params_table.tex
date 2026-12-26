@@ -1,0 +1,39 @@
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xr>{\raggedright\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}p{3.0cm}@{}}
+\toprule
+Symbol & Description & Value & Unit & Source \\
+\midrule
+$N$ & Car-buying households (agents) & 1,000 & -- & Assumption \\
+$K$ & Network neighbours per agent (Watts--Strogatz) & 6 & -- & \citet{Watts1998,Li2020} \\
+$p$ & Rewiring probability & 0.1 & -- & \citet{Watts1998} \\
+$a$ & Initial share of positive attitudes & 0.6 & -- & \citet{LeeJ2021,Li2020} \\
+$\theta$ & Share of positive friends needed to turn positive & 0.5 & -- & \citet{Li2020,Granovetter1978} \\
+$\theta_{-}$ & Share of negative friends needed to turn negative & 0.5 & -- & Assumption \\
+$w$ & Weight of an EV owner's opinion (first-hand experience) & 2 & -- & Assumption \\
+$\gamma$ & Upper bound of real/rated EV consumption & 1.35 & -- & \citet{ICCT2024,BloomAtto2} \\
+$\tau$ & Consumption gap tolerated by adopters & 1.2 & -- & \citet{Li2020}; Assumption \\
+$e_0$ & Initial share of EV owners (2026) & 0.01 & -- & \citet{Reuters2025BYD,APP2025} \\
+$\tilde{B}$ & Median purchase budget & 5,500,000 & PKR & Calibrated \\
+$\sigma_B$ & Log-normal shape of budget & 0.45 & -- & Assumption \\
+$\tilde{D}$ & Median annual distance & 12,000 & km & Assumption \\
+$h$ & Households able to charge at home & 0.6 & -- & Assumption \\
+$\bar{L}$ & Mean car holding period & 8 & years & Assumption \\
+$\lambda$ & Share of a model's price valued as quality ($\alpha_k=\lambda\,\mathit{price}_k$) & 0.7 & -- & Assumption \\
+$\beta$ & Willingness to pay per km of range & 2,000 & PKR/km & \citet{Dimitropoulos2013} (scaled) \\
+$R_{\max}$ & Range beyond which extra km add no value & 500 & km & Assumption \\
+$Y$ & Planning horizon of the TCO & 8 & years & Assumption \\
+$\rho$ & Discount rate & 0.12 & -- & \citet{SBP2026} \\
+$d_{\mathrm{ICE}}$ & Annual depreciation, ICEV & 0.08 & -- & Assumption \\
+$d_{\mathrm{EV}}$ & Annual depreciation, EV & 0.12 & -- & Assumption \\
+$\iota$ & Insurance, share of price per year & 0.02 & -- & Assumption \\
+$m_{\mathrm{ICE}}$ & Maintenance, ICEV & 3 & PKR/km & Assumption \\
+$m_{\mathrm{EV}}$ & Maintenance, EV & 1 & PKR/km & \citet{BYD2026}; Assumption \\
+$\kappa$ & Time cost without home charging & 60,000 & PKR/yr & Assumption \\
+$\xi$ & EV-specific barrier (calibrated constant) & 2,450,000 & PKR & \citet{APP2025}; Calibrated \\
+$\omega$ & Lower bound of the price band considered (share of budget) & 0.6 & -- & Assumption \\
+$\mu$ & Logit scale (bounded rationality) & 500,000 & PKR & Assumption \\
+$p_{\mathrm{fuel}}$ & Petrol price & 305 & PKR/L & \citet{OGRA2026} \\
+$p_{\mathrm{home}}$ & Home electricity price incl. taxes & 50 & PKR/kWh & \citet{NEPRA2025b} \\
+$p_{\mathrm{pub}}$ & Public charging price & 120 & PKR/kWh & \citet{PSA2026,NEPRA2025a} \\
+$g$ & Real EV price decline per year to 2035 & 0.04 & -- & \citet{IEA2025} \\
+\bottomrule
+\end{tabularx}

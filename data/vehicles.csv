@@ -1,0 +1,11 @@
+model,powertrain,price_pkr,rated_range_km,energy,levy_in_price,source
+Kaiyi e-Qute 04 (300 km),BEV,4490000,300,9.4 kWh/100 km,0.0,Kaiyi2026
+Kaiyi e-Qute 04 (400 km),BEV,5190000,400,9.9 kWh/100 km,0.0,Kaiyi2026
+Jaecoo J5 BEV,BEV,5999000,405,12.2 kWh/100 km,0.0,Jaecoo2026
+BYD Atto 2,BEV,7290000,380,11.9 kWh/100 km,0.0,BYD2026
+BYD Atto 3,BEV,8990000,410,12.2 kWh/100 km,0.0,BYD2026
+Suzuki Alto VXR,Petrol,2994861,,19 km/L,0.01,Suzuki2026
+Suzuki Cultus VXR,Petrol,4089490,,16 km/L,0.01,Suzuki2026
+Honda City 1.2 CVT,Petrol,4737000,,14 km/L,0.01,Honda2026
+Toyota Corolla 1.6 MT,Petrol,6099000,,13 km/L,0.02,Toyota2026
+Kia Sportage L 2.0 FWD,Petrol,10499000,,11 km/L,0.03,Kia2026

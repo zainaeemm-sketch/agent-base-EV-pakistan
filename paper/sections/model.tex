@@ -1,0 +1,125 @@
+%% =============================================================================
+\section{Model}\label{sec:model}
+%% =============================================================================
+
+The model is described following the main elements of the ODD protocol \citep{Grimm2020}: purpose, entities, process schedule, submodels, and data and calibration. Fig.~\ref{fig:framework} gives an overview and Fig.~\ref{fig:flowchart} shows the yearly schedule. The model is written in Python; a NetLogo version with the same rules is provided for interactive use (Appendix~\ref{app:code}).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig01_framework}
+  \caption{Model framework. Economic levers act on the net utility of each car model; information levers act on attitudes, which decide whether a household considers EVs at all. New owners' experience of real energy use feeds back into the social network.}
+  \label{fig:framework}
+\end{figure}
+
+\subsection{Purpose, entities and scales}
+
+The purpose is to explore how economic and information policies affect the adoption of electric cars by Pakistani households when households differ in budget, driving and charging access, choose with bounded rationality, and influence each other's attitudes. The agents are $N=1{,}000$ car-buying households, each representing many real buyers. They are linked by a Watts--Strogatz small-world network \citep{Watts1998} in which each household is connected to its $K/2$ nearest neighbours on each side, with $K=6$ \citep{Li2020}, and each link is rewired at random with probability $p=0.1$. A household has a purchase budget $B_i$ (log-normal), an annual driving distance $D_i$ (log-normal), access or not to home charging, the car it owns (EV or petrol), the car's age and holding period, and an attitude towards EVs, positive or negative. The time step is one year, from 2026 to 2040.
+
+\subsection{Attitudes and social influence}
+
+Each year, attitudes are updated before purchases, in three steps.
+
+\paragraph{EV owners} Each EV owner experiences a ratio $r_i$ between its car's real and rated energy use, drawn at purchase from a uniform distribution on $[1,\gamma]$. Real-world consumption of EVs typically exceeds official values by 10--20\% \citep{ICCT2024}, and charging losses add more \citep{ICCT2024}; in Pakistan, the BYD Atto~2's estimated real-world range is about 320~km against a rated 380~km, a gap of 19\% \citep{BloomAtto2}. We set $\gamma=1.35$. An owner whose ratio is within its tolerance, $r_i\le\tau$ with $\tau=1.2$, holds a positive attitude, and a disappointed owner a negative one \citep{Li2020}.
+
+\paragraph{Non-owners} A non-owner observes the attitudes of its network neighbours. Because first-hand experience is more credible than hearsay, an owner's opinion is weighted $w=2$ times as much as a non-owner's. The weighted share of positive neighbours of household $i$ is
+\begin{equation}
+  P_i = \frac{\sum_{j\in\mathcal{N}(i)} \omega_j\, \mathbb{1}[\text{$j$ positive}]}{\sum_{j\in\mathcal{N}(i)} \omega_j},
+  \qquad \omega_j = \begin{cases} w & \text{if $j$ owns an EV,}\\ 1 & \text{otherwise.}\end{cases}
+  \label{eq:share}
+\end{equation}
+Following the threshold rule of \citet{Granovetter1978} and \citet{Li2020}, a negative non-owner turns positive when $P_i\ge\theta$, and a positive non-owner turns negative when $1-P_i\ge\theta_{-}$. When both conditions hold, the attitude is kept. The threshold $\theta$ represents risk aversion: a higher value means that a household needs more reassurance before it considers an EV. In the baseline $\theta=\theta_{-}=0.5$, so attitudes follow the weighted majority of friends, with ties leaving the attitude unchanged.
+
+\paragraph{Noise} Each year, a non-owner's attitude flips at random with probability 0.01, which represents influences outside the network.
+
+The initial share of non-owners with a positive attitude is $a=0.6$, in line with the finding that more than 60\% of surveyed Lahore residents were interested in buying an EV \citep{LeeJ2021}. Public awareness campaigns are represented by changing $a$, as in \citet{Li2020}, and the intensity of social discussion by changing $K$.
+
+\subsection{Vehicle choice}
+
+A household buys a car when its current car reaches the end of its holding period, drawn from a normal distribution with mean 8 years and standard deviation 2 years. Only households with a positive attitude consider EVs; households with a negative attitude choose among petrol cars only, which represents the attitude--behaviour gap \citep{Zhang2022}.
+
+For household $i$ and model $q$ in year $t$, the net utility is the willingness to pay minus the total cost of ownership (TCO), following \citet{Li2020} and \citet{Zhang2022}:
+\begin{equation}
+  V_{i,q} = W_{q} - C^{\mathrm{TCO}}_{i,q} - \xi\,\mathbb{1}[\text{$q$ is an EV}].
+  \label{eq:utility}
+\end{equation}
+Willingness to pay combines the value of the car's quality and size class, taken as a share $\lambda$ of its list price, and the value of its rated range up to a cap:
+\begin{equation}
+  W_{q} = \lambda\, \mathit{price}^{0}_{q} + \beta \min\!\left(R_q, R_{\max}\right).
+  \label{eq:wtp}
+\end{equation}
+The purchase cost is the price in year $t$ minus any purchase subsidy $s$ for EVs:
+\begin{equation}
+  C^{P}_{q,t} = \mathit{price}_{q,t} - s\,\mathbb{1}[\text{$q$ is an EV}].
+  \label{eq:purchase}
+\end{equation}
+The TCO over a holding period of $Y$ years discounts annual running costs with the annuity factor $A(\rho,Y)=[1-(1+\rho)^{-Y}]/\rho$ and subtracts the discounted resale value:
+\begin{equation}
+  C^{\mathrm{TCO}}_{i,q} = C^{P}_{q,t} + c_{i,q}\,A(\rho,Y) - \frac{\mathit{resale}_{q,t}}{(1+\rho)^{Y}},
+  \label{eq:tco}
+\end{equation}
+\begin{equation}
+  \mathit{resale}_{q,t} = \mathit{price}_{q,t}\,(1-d_q)^{Y}.
+  \label{eq:resale}
+\end{equation}
+Annual running cost $c_{i,q}$ is the sum of energy, maintenance and insurance, plus a time cost $\kappa$ for EV owners who cannot charge at home. Energy cost is $D_i\,e_q\,p_{\mathrm{elec},i}$ for an EV with rated consumption $e_q$ (kWh/km) and $D_i\,p_{\mathrm{fuel}}/\eta_q$ for a petrol car with fuel economy $\eta_q$ (km/L). A household with home charging pays a blend of 90\% home and 10\% public electricity; one without pays the public price. Buyers use rated energy use in their decision; they learn the real figure only after buying, which is the source of disappointment above. Depreciation is exponential, so resale values stay positive over long holding periods, and the quality term in Eq.~(\ref{eq:wtp}) lets richer households prefer larger cars rather than always the cheapest one.
+
+The EV-specific constant $\xi$ captures barriers that the TCO omits: unfamiliar brands, uncertain resale values, thin dealer and service networks, and limited financing. It is calibrated (Section~\ref{sec:calib}).
+
+Bounded rationality enters in two ways. Because search is costly, a household considers only the models in its own price band, priced between $\omega B_i$ and $B_i$ with $\omega=0.6$; if that band contains nothing it would buy, it considers every model it can afford. Within the band, it chooses by a multinomial logit with scale $\mu$:
+\begin{equation}
+  \Pr(q\mid i) = \frac{\exp(V_{i,q}/\mu)}{\sum_{k\in\mathcal{C}_i}\exp(V_{i,k}/\mu)}.
+  \label{eq:logit}
+\end{equation}
+A household that cannot afford any new car it would consider buys a used petrol car and leaves the new-car market until its next replacement.
+
+EV prices fall by $g=4\%$ a year in real terms until 2035 and by 1\% a year afterwards, reflecting continuing declines in battery costs and growing competition from Chinese manufacturers \citep{IEA2025}; petrol-car prices are constant in real terms.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.62\linewidth]{fig02_flowchart}
+  \caption{Yearly schedule of the simulation.}
+  \label{fig:flowchart}
+\end{figure}
+
+\subsection{Parameters, calibration and verification}\label{sec:calib}
+
+Table~\ref{tab:params} lists all parameters with their sources. Prices, tariffs and the discount rate come from Pakistani data for 2025--26; behavioural parameters come from the literature or are assumptions, and all of them are varied in the sensitivity analysis (Section~\ref{sec:sens}). The willingness to pay for range follows the meta-analysis of \citet{Dimitropoulos2013}, scaled down to Pakistani incomes.
+
+\begin{table}[!htbp]
+\centering
+\caption{Model parameters (baseline values). PKR at late-2026 prices.}
+\label{tab:params}
+\scriptsize
+\input{generated/params_table}
+\end{table}
+
+The constant $\xi$ was calibrated by bisection so that the mean EV share of new-car sales in 2026 across 100 runs equals 2.5\%, the middle of the 2--3\% range implied by industry figures \citep{Reuters2025BYD,APP2025,PAMA2025}. The calibrated value is Rs~\CalibXi{} million, which is large: non-financial barriers are worth roughly half the price of an entry-level EV. This is consistent with survey evidence that Pakistani buyers are interested in EVs but hesitant to buy one \citep{LeeJ2021}, and Section~\ref{sec:sens} shows how results change when $\xi$ is 20\% higher or lower. With these settings, the model reproduces a plausible split of sales across petrol models, with the Suzuki Alto taking nearly a third of purchases.
+
+The model was verified with boundary tests, included in the code repository as automated tests. With no positive attitudes and no initial EV owners, no EV is ever bought. With an unreachable threshold ($\theta>1$), negative attitudes never turn positive. A large subsidy or a high petrol price raises adoption. Households that cannot afford a car they would consider are never assigned one. Runs with the same random seed are identical. Each scenario was run 100 times with different seeds, and we report means and the 2.5th--97.5th percentiles across runs.
+
+\subsection{Policy experiments}
+
+Table~\ref{tab:scenarios} lists the experiments. Each changes one or two parameters from the baseline; the last group combines several levers into packages.
+
+\begin{table}[!htbp]
+\centering
+\caption{Policy experiments.}
+\label{tab:scenarios}
+\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Experiment & Values (baseline in bold) \\
+\midrule
+EV purchase subsidy & \textbf{Rs 0}, 0.25, 0.5, 0.75, 1.0, 1.5 million \\
+Public charging price & Rs 150, \textbf{120}, 90, 64 per kWh (64 = Rs 39.70 station tariff plus the former Rs 24.44 margin cap) \\
+Home charging & access for 30\%, \textbf{60\%}, 90\% of households; home electricity \textbf{Rs 50} or 40 per kWh \\
+Petrol price & Rs 253 (Jan 2026), \textbf{305} (Dec 2026), 350, 458 (Apr 2026 peak) per litre \\
+Levy on new petrol cars & \textbf{current 1--3\%}, 5\%, 10\%, 15\% \\
+Information campaigns & initial positive share $a$ = 0.2, 0.3, 0.4, 0.5, \textbf{0.6}, 0.7 \\
+Social discussion & $K$ = 4, \textbf{6}, 8, 10, 20, 50, 100, for $a$ = 0.4 and 0.6 \\
+Risk aversion and disappointment & $\theta$ = 0.1, 0.3, \textbf{0.5}, 0.6, 0.7, 0.9 crossed with $\tau$ = 1.1, \textbf{1.2}, 1.3, 1.4 \\
+Subsidy $\times$ charging price & the subsidy and public-price values above, crossed \\
+Packages & \emph{Economic}: Rs 1 million subsidy, Rs 64/kWh public price, 10\% levy; \emph{+ charging access}: also 90\% home access; \emph{full}: also $a=0.7$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
