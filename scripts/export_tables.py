@@ -45,6 +45,8 @@ def latex_source(src: str) -> str:
     for s in parts:
         if s in ("assumption", "calibrated"):
             words.append(s.capitalize())
+        elif s == "calibrated (ABC)":
+            words.append("Calibrated (ABC)")
         elif s.startswith("calibrated to"):
             words.append("Calibrated")
             keys.append(CITE.get(s.split()[-1], s.split()[-1]))
