@@ -4,8 +4,9 @@ Checked against the journal's Guide for Authors on 26 December 2026.
 
 ## Only you can do these
 
+- [ ] **Your e-mail, postal address and Palermo department.** Replace `[Department]` in `main.tex`, `title_page.tex` and `cover_letter.tex`.
 - [ ] **Your e-mail and postal address.** Replace `[your e-mail address]` (and `[your full postal address]`) in `title_page.tex` and `cover_letter.tex`. If you no longer work at China University of Petroleum (Beijing), keep it as the affiliation (where the work was done) and add your current address as a "Present address".
-- [ ] **Prof. Zhang's consent.** The thesis copyright letter requires the supervisor's written consent and CUPB as first affiliation. Send him the PDF and get his OK before submitting. His listed e-mail is zhangqi@cup.edu.cn (his faculty page also lists ZhangQi56@tsinghua.org.cn).
+- [ ] **Prof. Zhang's written consent to publish.** He replied (27 Dec 2026) that he and the group need not be authors, so the paper is now sole-authored. The thesis copyright letter still asks for his written consent to publish and CUPB as affiliation: get a one-line confirmation from him (reply drafted in chat). The manuscript keeps CUPB as affiliation with Palermo as present address; change this if he prefers otherwise.
 - [ ] **Funding.** The files say the research received no specific grant. If the thesis was funded (for example by a scholarship or a project of Prof. Zhang), change the Funding text in `title_page.tex` and `sections/declarations.tex`.
 - [ ] **Similarity check.** Run iThenticate or Turnitin on the compiled PDF (your university library can do this).
 - [ ] **Submit** at https://www.editorialmanager.com/cstp/ and fill in the online Declaration of Interest form.
