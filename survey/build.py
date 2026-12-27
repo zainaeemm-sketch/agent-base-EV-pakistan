@@ -11,8 +11,7 @@ INTRO = (
     "on how Pakistani households choose cars and what they think of electric cars.\n\n"
     "It takes about 12 minutes. It is anonymous: we do not ask for your name, phone number or e-mail. "
     "Taking part is voluntary and you can stop at any time. Answers are used only for academic research "
-    "and published only as totals and averages.\n\n"
-    "Questions? Contact Zain Naeem, University of Palermo: [your e-mail]."
+    "and published only as totals and averages."
 )
 
 LIKERT5 = ["Strongly disagree", "Disagree", "Neutral", "Agree", "Strongly agree"]
@@ -232,6 +231,7 @@ w("  form.setLimitOneResponsePerUser(false);  // no Google sign-in needed")
 w("  form.setProgressBar(true);")
 w("  form.setShowLinkToRespondAgain(false);")
 w("  form.setAllowResponseEdits(false);")
+w("  if (typeof form.setPublished === 'function') form.setPublished(true);  // newer Google Forms need publishing")
 w(f"  form.setConfirmationMessage({js(CONFIRM_BI)});")
 w("  var pb = {}, nav = [];")
 w("  function mc(title, help, choices, required, navMap) {")
