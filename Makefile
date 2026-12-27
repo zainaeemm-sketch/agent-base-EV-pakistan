@@ -3,7 +3,13 @@
 #   make test      run the verification tests
 PY ?= python3
 
-all: calibrate scenarios energy sobol robustness figures tables paper-figures
+all: calibrate scenarios energy sobol robustness abc figures tables paper-figures
+
+abc:
+	$(PY) scripts/abc_calibration.py --n 40000
+	$(PY) scripts/abc_analysis.py
+	$(PY) scripts/abc_predictive.py
+	$(PY) scripts/export_abc.py
 
 calibrate:
 	$(PY) scripts/calibrate.py
@@ -38,4 +44,4 @@ paper-figures:
 test:
 	$(PY) -m pytest -q
 
-.PHONY: all calibrate scenarios energy sobol robustness figures tables paper-figures test
+.PHONY: all abc calibrate scenarios energy sobol robustness figures tables paper-figures test

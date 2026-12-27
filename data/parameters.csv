@@ -10,7 +10,7 @@ gap_max,$\gamma$,Upper bound of real/rated EV consumption,1.35,--,ICCT2024; Bloo
 tolerance,$\tau$,Consumption gap tolerated by adopters,1.2,--,Li2020; assumption
 init_ev_share,$e_0$,Initial share of EV owners (2026),0.01,--,BYDReuters2025; APP2025
 budget_median,$\tilde{B}$,Median purchase budget,5500000.0,PKR,calibrated
-budget_sigma,$\sigma_B$,Log-normal shape of budget,0.45,--,assumption
+budget_sigma,$\sigma_B$,Log-normal shape of budget,0.69,--,calibrated (ABC)
 km_median,$\tilde{D}$,Median annual distance,12000.0,km,assumption
 home_charging_share,$h$,Households able to charge at home,0.6,--,assumption
 lifetime_mean,$\bar{L}$,Mean car holding period,8.0,years,assumption
@@ -25,7 +25,7 @@ insurance_rate,$\iota$,"Insurance, share of price per year",0.02,--,assumption
 maint_ice,$m_{\mathrm{ICE}}$,"Maintenance, ICEV",3.0,PKR/km,assumption
 maint_ev,$m_{\mathrm{EV}}$,"Maintenance, EV",1.0,PKR/km,BYD2026; assumption
 no_home_penalty,$\kappa$,Time cost without home charging,60000.0,PKR/yr,assumption
-ev_asc,$\xi$,EV-specific barrier (calibrated constant),2450000.0,PKR,calibrated to APP2025
+ev_asc,$\xi$,EV-specific barrier (calibrated constant),2570000.0,PKR,calibrated to APP2025
 band_low,$\omega$,Lower bound of the price band considered (share of budget),0.6,--,assumption
 logit_scale,$\mu$,Logit scale (bounded rationality),500000.0,PKR,assumption
 petrol_price,$p_{\mathrm{fuel}}$,Petrol price,305.0,PKR/L,OGRA2026

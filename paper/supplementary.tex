@@ -10,12 +10,14 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{xurl}
 \usepackage{caption}
+\usepackage{makecell}
 \usepackage{float}
 \graphicspath{{figures/}}
 \renewcommand{\thefigure}{S\arabic{figure}}
 \renewcommand{\thetable}{S\arabic{table}}
 \input{generated/numbers}
 \input{generated/numbers_energy}
+\input{generated/numbers_abc}
 
 \title{Supplementary Material for ``Can Pakistan reach its electric car target? Adoption, energy, emissions and fiscal outcomes from an agent-based model''}
 \author{Zain Naeem}
@@ -83,20 +85,36 @@ Table~\ref{tab:params} lists every model parameter with its source. Table~\ref{t
 \input{generated/energy_table}
 \end{table}
 
-\section*{S4. Validation against model-level sales}
+\section*{S4. Bayesian calibration}
+
+Table~\ref{tab:abcprior} lists the priors, their sources and the approximate Bayesian computation posteriors (rejection ABC, \AbcAccepted{} of \AbcDraws{} draws, each simulated for 2026 with \AbcAgents{} households). The value of range is scaled from the Indian estimate of US\$7--40 per km \citep{Bansal2021} to Pakistani prices and incomes. ``Var.\ cut'' is the reduction in variance from prior to posterior. Table~\ref{tab:abcfit} compares posterior predictions with the fitted data and with two hold-out periods.
 
 \begin{table}[H]
 \centering
-\caption{Simulated 2026 purchase shares of the four petrol nameplates against PAMA sales, July 2024--April 2025. ``Segment'' adds Suzuki Swift and WagonR sales to the Cultus, which represents the 1.0--1.2~L hatchback class in the model.}
-\small
-\begin{tabular}{@{}lrrr@{}}
+\caption{Priors, posteriors and reference values. U: uniform; log-U: log-uniform.}
+\label{tab:abcprior}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllrrrr@{}}
 \toprule
-Model & Simulated & Observed & Observed (segment) \\
+Parameter & Unit & Prior & Source & \makecell[r]{Posterior\\median} & \makecell[r]{90\%\\interval} & \makecell[r]{Var.\\cut (\%)} & \makecell[r]{Value\\used} \\
 \midrule
-Suzuki Alto & \ValAltoSim & \ValAltoObs & \ValAltoObsSeg \\
-Suzuki Cultus (hatchback class) & \ValCultusSim & \ValCultusObs & \ValCultusObsSeg \\
-Honda City & \ValCitySim & \ValCityObs & \ValCityObsSeg \\
-Toyota Corolla & \ValCorollaSim & \ValCorollaObs & \ValCorollaObsSeg \\
+\csname @@input\endcsname generated/abc_prior_table.tex 
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Shares (\%) of petrol-car sales and the 2026 EV sales share: data used in the fit (July 2025--April 2026), hold-out data, and posterior predictions (mean and 90\% interval). The three nameplate groups are shares within those groups; the hatchback class is a share of all four groups and was not fitted.}
+\label{tab:abcfit}
+\footnotesize
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+Statistic & Use & \makecell[r]{Fitted data\\2025--26} & \makecell[r]{Hold-out\\July 2026} & \makecell[r]{Hold-out\\2024--25} & Posterior \\
+\midrule
+\csname @@input\endcsname generated/abc_fit_table.tex 
 \bottomrule
 \end{tabular}
 \end{table}

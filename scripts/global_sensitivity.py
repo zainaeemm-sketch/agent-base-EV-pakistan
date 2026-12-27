@@ -32,7 +32,7 @@ FACTORS = [
     ("tolerance", 1.10, 1.40, r"Gap tolerance $\tau$"),
     ("gap_max", 1.20, 1.50, r"Max. consumption gap $\gamma$"),
     ("k_neighbours", 4.0, 12.0, "Network neighbours $K$"),
-    ("ev_asc", 1.96e6, 2.94e6, r"EV barrier $\xi$ ($\pm$20\%)"),
+    ("ev_asc", 2.056e6, 3.084e6, r"EV barrier $\xi$ ($\pm$20\%)"),
     ("ev_price_decline", 0.02, 0.06, "EV price decline $g$"),
     ("logit_scale", 0.25e6, 1.0e6, r"Logit scale $\mu$"),
     ("quality_value", 0.50, 0.90, r"Quality value $\lambda$"),

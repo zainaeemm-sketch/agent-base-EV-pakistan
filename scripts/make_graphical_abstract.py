@@ -26,7 +26,7 @@ ax0.text(0.06, 0.93, "Agent-based model, Pakistan", weight="bold", fontsize=7.2,
 lines = ["1,000 car-buying households on\na small-world social network",
          "Total cost of ownership of 10\nreal models on sale in late 2026",
          "Attitudes from friends and from\nowners' real-world energy use",
-         "Calibrated to the 2026 EV\nsales share, run to 2040"]
+         "Bayesian calibration to\nPakistani sales data, to 2040"]
 for i, t in enumerate(lines):
     y = 0.76 - i * 0.2
     ax0.add_patch(plt.Rectangle((0.05, y - 0.15), 0.9, 0.165, color="#eef3fb", lw=0))

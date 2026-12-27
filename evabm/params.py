@@ -72,7 +72,7 @@ class Params:
 
     # --- households -------------------------------------------------------------
     budget_median: float = 5.5e6    # PKR, log-normal median of purchase budget
-    budget_sigma: float = 0.45      # log-normal shape
+    budget_sigma: float = 0.69      # log-normal shape; ABC posterior median (scripts/abc_analysis.py)
     km_median: float = 12_000       # km per year, log-normal median
     km_sigma: float = 0.35
     home_charging_share: float = 0.60  # share of households able to charge at home
@@ -92,7 +92,7 @@ class Params:
     maint_ice: float = 3.0          # PKR/km maintenance, ICEV
     maint_ev: float = 1.0           # PKR/km maintenance, EV
     no_home_penalty: float = 60_000.0  # PKR/yr time cost for households without home charging
-    ev_asc: float = 2.45e6          # calibrated EV-specific barrier (PKR); scripts/calibrate.py
+    ev_asc: float = 2.57e6          # calibrated EV-specific barrier (PKR); scripts/calibrate.py
     logit_scale: float = 0.5e6      # PKR; bounded rationality in model choice
     band_low: float = 0.60          # households consider cars priced between band_low*budget and budget
 
@@ -134,7 +134,7 @@ PARAM_DOCS: List[Tuple[str, str, str, str, str]] = [
     ("tolerance", "$\\tau$", "Consumption gap tolerated by adopters", "--", "Li2020; assumption"),
     ("init_ev_share", "$e_0$", "Initial share of EV owners (2026)", "--", "BYDReuters2025; APP2025"),
     ("budget_median", "$\\tilde{B}$", "Median purchase budget", "PKR", "calibrated"),
-    ("budget_sigma", "$\\sigma_B$", "Log-normal shape of budget", "--", "assumption"),
+    ("budget_sigma", "$\\sigma_B$", "Log-normal shape of budget", "--", "calibrated (ABC)"),
     ("km_median", "$\\tilde{D}$", "Median annual distance", "km", "assumption"),
     ("home_charging_share", "$h$", "Households able to charge at home", "--", "assumption"),
     ("lifetime_mean", "$\\bar{L}$", "Mean car holding period", "years", "assumption"),
