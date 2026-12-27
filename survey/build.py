@@ -1,6 +1,7 @@
 """Builds the Google Apps Script (Code.gs) and a readable questionnaire (questionnaire.md)
 from one specification, so the two cannot differ."""
 import json
+from urdu import UR, TITLE_UR, INTRO_UR, CONFIRM_UR, CHOICE_HELP_UR, PETROL_UR, ev_text_ur, choice_title_ur
 
 design = json.load(open("design.json"))
 
@@ -126,7 +127,7 @@ CHOICES = ["Petrol car", "Electric car", "Neither: I would keep my current car o
 for blk in ["A", "B"]:
     qs = []
     for i, (p, r, c, w) in enumerate(design[blk], 1):
-        qs.append(dict(type="mc", key=f"choice_{blk}{i}", title=f"Choice {i} of 8: which would you buy?",
+        qs.append(dict(type="mc", key=f"choice_{blk}{i}", title=f"Choice {i} of 8: which would you buy?", task=(i, p, r, c, w),
                        help=PETROL + "\n" + ev_text(p, r, c, w), choices=CHOICES))
     pages.append((f"block{blk}", "Choosing a car", CHOICE_HELP, qs))
 
@@ -164,6 +165,50 @@ CONFIRM = ("Thank you! Your answers have been recorded. If you know someone who 
            "please share this survey with them.")
 
 
+
+# ----------------------------------------------------------------- bilingual helpers
+missing = set()
+
+
+def ur(en):
+    if en in UR:
+        return UR[en]
+    if en.replace(",", "").isdigit():
+        return en
+    missing.add(en)
+    return en
+
+
+def bi(en):
+    """One-line bilingual text for answer options, grid rows and columns."""
+    u = ur(en)
+    return en if u == en else f"{en} — {u}"
+
+
+def q_help(q):
+    """Urdu question text first, then any explanation in English and Urdu."""
+    if "task" in q:
+        i, p, r, c, w = q["task"]
+        return (choice_title_ur(i) + "\n\n" + PETROL + "\n" + PETROL_UR + "\n\n"
+                + ev_text(p, r, c, w) + "\n" + ev_text_ur(p, r, c, w))
+    h = ur(q["title"])
+    if q.get("help"):
+        h += "\n\n" + q["help"] + "\n" + ur(q["help"])
+    return h
+
+
+def page_help(title, help):
+    h = ur(title)
+    if help:
+        h += "\n\n" + help + "\n" + (CHOICE_HELP_UR if help == CHOICE_HELP else ur(help))
+    return h
+
+
+DESCRIPTION = INTRO + "\n\n— — —\n\n" + TITLE_UR + "\n\n" + INTRO_UR
+CONFIRM_BI = CONFIRM + "\n\n" + CONFIRM_UR
+OPTIONAL = ("gender", "age", "city", "income", "education", "hh_cars", "source")
+
+
 # ----------------------------------------------------------------- Apps Script
 def js(s):
     return json.dumps(s, ensure_ascii=False)
@@ -172,22 +217,22 @@ def js(s):
 L = []
 w = L.append
 w("/**")
-w(" * Creates the Google Form 'Car buyers in Pakistan: your views on electric cars'")
-w(" * and a linked Google Sheet for the responses.")
+w(" * Creates the bilingual (English and Urdu) Google Form")
+w(" * 'Car buyers in Pakistan: your views on electric cars' and a linked Google Sheet for the responses.")
 w(" * How to use: go to https://script.google.com, click New project, delete the sample code,")
 w(" * paste this whole file, click Save, then Run (function createSurvey). Approve the")
 w(" * permissions for your own account. The links to the form appear under Execution log.")
-w(" * Generated from build.py; edit build.py rather than this file if you change questions.")
+w(" * Generated from build.py and urdu.py; edit those rather than this file if you change questions.")
 w(" */")
 w("function createSurvey() {")
 w(f"  var form = FormApp.create({js(TITLE)});")
-w(f"  form.setDescription({js(INTRO)});")
+w(f"  form.setDescription({js(DESCRIPTION)});")
 w("  form.setCollectEmail(false);")
 w("  form.setLimitOneResponsePerUser(false);  // no Google sign-in needed")
 w("  form.setProgressBar(true);")
 w("  form.setShowLinkToRespondAgain(false);")
 w("  form.setAllowResponseEdits(false);")
-w(f"  form.setConfirmationMessage({js(CONFIRM)});")
+w(f"  form.setConfirmationMessage({js(CONFIRM_BI)});")
 w("  var pb = {}, nav = [];")
 w("  function mc(title, help, choices, required, navMap) {")
 w("    var it = form.addMultipleChoiceItem().setTitle(title).setRequired(required);")
@@ -197,22 +242,22 @@ w("    return it;")
 w("  }")
 for pi, (key, title, help, qs) in enumerate(pages):
     if pi > 0:
-        w(f"  pb[{js(key)}] = form.addPageBreakItem().setTitle({js(title)}){'.setHelpText(' + js(help) + ')' if help else ''};")
+        w(f"  pb[{js(key)}] = form.addPageBreakItem().setTitle({js(title)}).setHelpText({js(page_help(title, help))});")
     for q in qs:
-        req = "false" if q["key"] in ("gender", "age", "city", "income", "education", "hh_cars", "source") else "true"
+        req = "false" if q["key"] in OPTIONAL else "true"
+        t, h = js(q["title"]), js(q_help(q))
         if q["type"] == "mc":
-            navs = q.get("nav")
-            w(f"  mc({js(q['title'])}, {js(q.get('help', ''))}, {js(q['choices'])}, {req}, {js(navs) if navs else 'null'});")
+            ch = [bi(c) for c in q["choices"]]
+            navs = {bi(k): v for k, v in q["nav"].items()} if q.get("nav") else None
+            w(f"  mc({t}, {h}, {js(ch)}, {req}, {js(navs) if navs else 'null'});")
         elif q["type"] == "list":
-            w(f"  form.addListItem().setTitle({js(q['title'])}).setChoiceValues({js(q['choices'])}).setRequired({req});")
+            w(f"  form.addListItem().setTitle({t}).setHelpText({h}).setChoiceValues({js([bi(c) for c in q['choices']])}).setRequired({req});")
         elif q["type"] == "cb":
-            w(f"  form.addCheckboxItem().setTitle({js(q['title'])}).setChoiceValues({js(q['choices'])}).setRequired(true)"
+            w(f"  form.addCheckboxItem().setTitle({t}).setHelpText({h}).setChoiceValues({js([bi(c) for c in q['choices']])}).setRequired(true)"
               f".setValidation(FormApp.createCheckboxValidation().requireSelectAtMost({q['max']}).build());")
         elif q["type"] == "grid":
-            w(f"  form.addGridItem().setTitle({js(q['title'])}).setRows({js(q['rows'])}).setColumns({js(q['cols'])}).setRequired(true);")
-    if key == "blockA":
-        pass
-w("  // After block A, skip block B and go straight to the policy questions.")
+            w(f"  form.addGridItem().setTitle({t}).setHelpText({h}).setRows({js([bi(r) for r in q['rows']])}).setColumns({js([bi(c) for c in q['cols']])}).setRequired(true);")
+w("  // After choice set A, skip set B and go straight to the policy questions.")
 w("  pb['blockB'].setGoToPage(pb['policy']);")
 w("  // Branching choices (set after all sections exist).")
 w("  nav.forEach(function (n) {")
@@ -230,42 +275,39 @@ w("  Logger.log('Share this link: ' + form.getPublishedUrl());")
 w("  Logger.log('Responses sheet: ' + ss.getUrl());")
 w("}")
 open("Create_EV_Survey_Google_Form.gs", "w").write("\n".join(L) + "\n")
+if missing:
+    raise SystemExit("Missing Urdu for: " + repr(sorted(missing)))
 
-# ----------------------------------------------------------------- readable version
+# ----------------------------------------------------------------- readable bilingual version
 M = []
 w = M.append
-w(f"# {TITLE}\n")
-w(INTRO.replace("\n\n", "\n\n") + "\n")
+labels = {"SUBMIT": "end of survey", "blockA": "go to choice set A", "blockB": "go to choice set B"}
 n = 0
-labels = {"SUBMIT": "end of survey", "blockA": "go to Choice set A", "blockB": "go to Choice set B"}
 for key, title, help, qs in pages:
     if key == "blockA":
-        n_before_blocks = n
+        n_before = n
     if key == "blockB":
-        n = n_before_blocks
+        n = n_before
     if title:
-        name = {"blockA": "Choosing a car: set A (born January to June)", "blockB": "Choosing a car: set B (born July to December)"}.get(key, title)
-        w(f"\n## {name}\n")
+        name = {"blockA": "Choosing a car: set A (born January to June)",
+                "blockB": "Choosing a car: set B (born July to December)"}.get(key, title)
+        w(f"\n## {name}\n\n{ur(title)}\n")
     if help and key != "blockB":
-        w(f"{help}\n")
+        w(f"{help}\n\n{CHOICE_HELP_UR if help == CHOICE_HELP else ur(help)}\n")
     for q in qs:
         n += 1
-        w(f"**{n}. {q['title']}**" + ("" if q['key'] not in ("gender","age","city","income","education","hh_cars","source") else " (optional)") + "\n")
-        if q.get("help"):
-            for line in q["help"].split("\n"):
-                w(f"{line}\n")
+        opt = " (optional)" if q["key"] in OPTIONAL else ""
+        w(f"**{n}. {q['title']}**{opt}\n")
+        w(q_help(q).replace("\n", "\n\n") + "\n")
         if q["type"] == "grid":
-            w("Scale: " + " / ".join(q["cols"]) + "\n")
+            w("Scale: " + " / ".join(bi(c) for c in q["cols"]) + "\n")
             for r in q["rows"]:
-                w(f"- {r}")
-            w("")
+                w(f"- {bi(r)}")
         else:
             for c in q["choices"]:
                 extra = f" → {labels[q['nav'][c]]}" if q.get("nav") and c in q["nav"] else ""
-                w(f"- {c}{extra}")
-            if q["type"] == "cb":
-                w(f"\n(choose up to {q['max']})")
-            w("")
-w("\n*" + CONFIRM + "*")
-open("questionnaire.md", "w").write("\n".join(M) + "\n")
-print("questions:", n)
+                w(f"- {bi(c)}{extra}")
+        w("")
+w("\n*" + CONFIRM + "*\n\n*" + CONFIRM_UR + "*")
+open("questionnaire_bilingual.md", "w").write("\n".join(M) + "\n")
+print("ok; options per question are one line: English — Urdu")
