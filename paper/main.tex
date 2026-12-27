@@ -1,5 +1,5 @@
 %% =============================================================================
-%% Case Studies on Transport Policy (Elsevier) -- manuscript
+%% Energy (Elsevier) -- manuscript (Full Length Article, 5,000-7,000 words)
 %% Class: elsarticle (Elsevier's standard LaTeX template, available on Overleaf)
 %% Reference style: Harvard / author-year (elsarticle-harv.bst)
 %%
@@ -27,21 +27,21 @@
 \graphicspath{{figures/}}
 \linenumbers
 \input{generated/numbers}
+\input{generated/numbers_energy}
 
-\journal{Case Studies on Transport Policy}
+\journal{Energy}
 
-%% The journal uses DOUBLE-ANONYMIZED review. Keep \anonymoustrue for the first
-%% submission: author names, affiliations, CRediT, funding and the repository
-%% link are hidden, and they go in title_page.tex (uploaded separately).
-%% Switch to \anonymousfalse for the revised / accepted version.
+%% Energy uses SINGLE-anonymized review, so author details are shown.
+%% (\anonymoustrue hides them, as needed for double-anonymized journals such as
+%% Case Studies on Transport Policy; see the cstp-v1 branch.)
 \newif\ifanonymous
-\anonymoustrue
+\anonymousfalse
 
 \begin{document}
 
 \begin{frontmatter}
 
-\title{Can Pakistan reach its electric car target? An agent-based simulation of consumer adoption under economic and information policies}
+\title{Can Pakistan reach its electric car target? Adoption, energy, emissions and fiscal outcomes from an agent-based model}
 
 \ifanonymous\else
 %% Sole author. Affiliation follows the thesis copyright letter (CUPB, where the
@@ -56,11 +56,11 @@
 \fi
 
 \begin{abstract}
-Pakistan's New Energy Vehicle Policy 2025--30 aims for electric vehicles (EVs) to make up 30\% of new-vehicle sales by 2030, yet battery-electric and plug-in cars accounted for only about 2--3\% of car sales in 2025, and the policy's subsidies target two- and three-wheelers rather than cars. This study asks how far current conditions and alternative policies can move the car market. It builds an agent-based model of car-buying households on a small-world social network. Households compare the total cost of ownership of ten models on sale in late 2026, choose with bounded rationality, and form attitudes towards EVs from their friends and from owners' experience of real-world energy use. The model is calibrated to the observed 2026 EV sales share and run to 2040. Under current conditions, EVs reach \BaseSalesThirty{} of new-car sales in 2030 and \BaseSalesForty{} in 2040. No single lever tested comes close to the 2030 target: a Rs~1 million purchase subsidy gives \SubOneSalesThirty, a petrol price of Rs~458 per litre (the April 2026 peak) \PetrolPeakSalesThirty, and a 15\% levy on petrol cars \LevyFifteenSalesThirty. A package of a Rs~1 million subsidy, capped public charging prices, a 10\% levy, wider home-charging access and information campaigns reaches \PkgFullSalesThirty. Attitudes are pivotal. Rapid uptake erodes support when real energy use disappoints buyers, and online discussion amplifies whichever opinion climate already prevails. Policy should pair car-purchase incentives with charging access, honest consumption labelling and well-targeted information.
+Pakistan's New Energy Vehicle Policy targets a 30\% electric share of new-vehicle sales by 2030, but electric cars made up only about 2--3\% of car sales in 2025. This study develops an agent-based model of car-buying households on a small-world network, calibrated to the 2026 sales share. Households compare the total cost of ownership of ten models on sale, choose with bounded rationality and form attitudes from friends and from owners' real-world energy use. Scaled to the national new-car market, the model estimates electricity demand, petrol savings, net CO$_2$ emissions and fiscal effects to 2040. Under current conditions, electric cars reach \BaseSalesThirty{} of sales in 2030, and only \SobolSalesThirtyShareTarget{} of \SobolSamples{} parameter combinations in a Sobol analysis reach the target. A Rs~1 million purchase subsidy raises the 2030 share to \SubOneSalesThirty{} but costs Rs~\SubOneSubPerExtraEV{} million per additional electric car, because many subsidised buyers would have bought one anyway. A package that adds capped charging prices, a 10\% levy on petrol cars, wider home charging and information campaigns reaches \PkgFullSalesThirty{}, saves \PkgFullPetrolSavedCum{} billion litres of petrol (US\$\PkgFullImportSavedCum{} billion of imports) and avoids \PkgFullCOtwoCum{}~Mt of CO$_2$ by 2040, with the levy funding most of the subsidy. Charging then needs about \PkgFullGenShareForty{} of current generation, which idle capacity can supply. Attitudes are pivotal under two alternative opinion models: disappointment with real energy use limits what subsidies achieve. Car-specific, levy-funded incentives combined with home charging and accurate consumption information offer the most CO$_2$ reduction per rupee.
 \end{abstract}
 
 \begin{keyword}
-Electric vehicle adoption \sep Agent-based model \sep Social network \sep Consumer attitude \sep Policy incentive \sep Pakistan
+Electric vehicle adoption \sep Agent-based model \sep Transport energy demand \sep CO$_2$ emissions \sep Fiscal cost \sep Pakistan
 \end{keyword}
 
 \end{frontmatter}

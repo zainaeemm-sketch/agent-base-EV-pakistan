@@ -1,0 +1,107 @@
+%% =============================================================================
+%% Supplementary Material -- compile on its own and upload as "Supplementary material".
+%% Uses the same figures/, generated/ and references.bib as main.tex.
+%% =============================================================================
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,tabularx,longtable,xltabular}
+\usepackage[authoryear,round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{caption}
+\usepackage{float}
+\graphicspath{{figures/}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\input{generated/numbers}
+\input{generated/numbers_energy}
+
+\title{Supplementary Material for ``Can Pakistan reach its electric car target? Adoption, energy, emissions and fiscal outcomes from an agent-based model''}
+\author{Zain Naeem}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{S1. Parameters}
+
+Table~\ref{tab:params} lists every model parameter with its source. Table~\ref{tab:sobolranges} gives the ranges used in the global sensitivity analysis (uniform distributions).
+
+\input{generated/params_table}
+
+\begin{table}[H]
+\centering
+\caption{Parameter ranges in the Sobol analysis.}
+\label{tab:sobolranges}
+\small
+\input{generated/sobol_ranges}
+\end{table}
+
+\clearpage
+\section*{S2. Additional results}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{fig05_charging}
+  \caption{Effect of (a) the public charging price and (b) access to home charging and the home electricity price on the EV share of new-car sales.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{fig07_social}
+  \caption{Effect of the number of network neighbours $K$ (intensity of social discussion) on the EV share of households' cars in 2040, in a positive ($a=0.6$) and a negative ($a=0.4$) initial opinion climate.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{fig09_threshold}
+  \caption{EV share of households' cars in 2040 as a function of the attitude threshold $\theta$ (risk aversion), for different tolerances $\tau$ of the gap between real and rated energy use.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{fig08_combined}
+  \caption{Combined effect of an EV purchase subsidy and the public charging price on (a) the EV share of new-car sales in 2030 and (b) the EV share of households' cars in 2040.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{fig12_sensitivity}
+  \caption{One-at-a-time sensitivity of the 2040 EV share of households' cars. Bars show the change from the baseline when each parameter takes its low or high value.}
+\end{figure}
+
+\clearpage
+\section*{S3. Energy, emissions and fiscal outcomes by scenario}
+
+\begin{table}[H]
+\centering
+\caption{Cumulative outcomes 2026--2040 relative to the baseline, scaled to the national car-buying segment (\CarsRepresented{} cars). EVs: electric cars sold; Extra: additional to the baseline; GWh: EV electricity demand in 2040. Money in Rs billion (real, late 2026, undiscounted) unless stated; CO$_2$ is net of power-sector emissions at 346~g/kWh. Means of 100 runs.}
+\label{tab:energyall}
+\setlength{\tabcolsep}{3.5pt}
+\footnotesize
+\input{generated/energy_table}
+\end{table}
+
+\section*{S4. Validation against model-level sales}
+
+\begin{table}[H]
+\centering
+\caption{Simulated 2026 purchase shares of the four petrol nameplates against PAMA sales, July 2024--April 2025. ``Segment'' adds Suzuki Swift and WagonR sales to the Cultus, which represents the 1.0--1.2~L hatchback class in the model.}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Model & Simulated & Observed & Observed (segment) \\
+\midrule
+Suzuki Alto & \ValAltoSim & \ValAltoObs & \ValAltoObsSeg \\
+Suzuki Cultus (hatchback class) & \ValCultusSim & \ValCultusObs & \ValCultusObsSeg \\
+Honda City & \ValCitySim & \ValCityObs & \ValCityObsSeg \\
+Toyota Corolla & \ValCorollaSim & \ValCorollaObs & \ValCorollaObsSeg \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\bibliographystyle{elsarticle-harv}
+\bibliography{references}
+\end{document}

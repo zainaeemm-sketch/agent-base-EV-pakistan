@@ -105,6 +105,16 @@ class Params:
     ev_price_decline: float = 0.04  # yearly real decline in EV prices to 2035
     ev_price_decline_late: float = 0.01  # after 2035
 
+    # --- energy accounting (does not affect choices) ----------------------------
+    legacy_fuel_economy: float = 14.0   # km/L of petrol cars owned before 2026 or bought used
+    charging_efficiency: float = 0.90   # grid-to-battery efficiency (charging losses)
+
+    # --- opinion model (robustness check) ---------------------------------------
+    opinion_model: str = "threshold"    # "threshold" (default) or "continuous"
+    opinion_mu: float = 0.30            # continuous model: weight on friends' mean attitude per year
+    opinion_sd0: float = 0.20           # continuous model: spread of initial attitudes
+    opinion_noise_sd: float = 0.05      # continuous model: yearly attitude noise
+
     def with_(self, **kw) -> "Params":
         return replace(self, **kw)
 

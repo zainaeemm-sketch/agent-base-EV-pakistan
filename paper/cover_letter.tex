@@ -1,35 +1,35 @@
 %% =============================================================================
-%% COVER LETTER -- compile on its own and upload as "Cover letter".
-%% Fill in the two [bracketed] fields (your e-mail and the date if it changes).
+%% COVER LETTER (Energy) -- compile on its own and upload as "Cover letter".
+%% Fill in the [bracketed] fields.
 %% =============================================================================
 \documentclass[11pt]{letter}
 \usepackage[T1]{fontenc}
-\usepackage[margin=2.5cm]{geometry}
+\usepackage[margin=2.4cm]{geometry}
 \usepackage[hidelinks]{hyperref}
 \signature{Zain Naeem}
 \address{Zain Naeem\\ PhD student, [Department]\\ University of Palermo, Palermo, Italy\\ E-mail: [your e-mail address]}
 \date{\today}
 
 \begin{document}
-\begin{letter}{The Editor-in-Chief\\ \textit{Case Studies on Transport Policy}}
+\begin{letter}{The Editors\\ \textit{Energy}}
 
-\opening{Dear Editor,}
+\opening{Dear Editors,}
 
-I submit the manuscript \textbf{``Can Pakistan reach its electric car target? An agent-based simulation of consumer adoption under economic and information policies''} for consideration as a research article in \textit{Case Studies on Transport Policy}.
+I submit the manuscript \textbf{``Can Pakistan reach its electric car target? Adoption, energy, emissions and fiscal outcomes from an agent-based model''} for consideration as a Full Length Article in \textit{Energy}, in the section Energy and Transportation (or Energy Policy).
 
-\textbf{The case.} In 2025 Pakistan adopted a New Energy Vehicle Policy that targets a 30\% electric share of new-vehicle sales by 2030. For cars, the government relies on a 45\% cut in the public charging tariff, a levy on new petrol and hybrid cars, and an open market for low-cost Chinese EVs, while the policy's subsidies go to two- and three-wheelers. Electric cars were about 2--3\% of car sales in 2025. The paper asks whether these measures, or stronger ones, can move the car market towards the target, and what other emerging markets can learn from the case.
+\textbf{Motivation.} Pakistan's New Energy Vehicle Policy targets a 30\% electric share of new-vehicle sales by 2030, while electric cars were about 2--3\% of car sales in 2025. The country imports most of its petrol, yet its power system runs at about a fifth of installed capacity and pays capacity charges on idle plants. Whether, and at what fiscal cost, car electrification can shift transport energy from imported oil to this surplus is an open energy-policy question that existing agent-based models, almost all calibrated to China, Europe or North America, do not answer.
 
-\textbf{What I did.} I built an agent-based model of car-buying households on a social network. Households compare the total cost of ownership of ten models on sale in Pakistan in late 2026, choose with bounded rationality, and form attitudes towards EVs from friends and from owners' real-world energy use. The model is calibrated to the observed 2026 EV sales share and tested with 100 replications per scenario and a sensitivity analysis.
+\textbf{What the paper does.} I develop an agent-based model of car-buying households on a social network, calibrated to the observed 2026 EV sales share. Households compare the total cost of ownership of ten models on sale in Pakistan and form attitudes from friends and from owners' real-world energy use. The model is scaled to the national new-car market to estimate electricity demand, petrol and import savings, net CO$_2$ emissions and fiscal effects to 2040. A Sobol global sensitivity analysis (about 16,000 parameter combinations), a second opinion model and a 10,000-agent check test the robustness of the results.
 
-\textbf{Main findings.} Under current conditions EVs reach about 6\% of new-car sales in 2030. No single lever tested, including a Rs~1 million subsidy, a 15\% levy or the April 2026 fuel-price peak, comes close to the target; a package of subsidy, capped charging prices, a levy, wider home charging and information campaigns reaches about 37\%. Attitudes are pivotal: rapid uptake can erode support when real energy use disappoints, and online discussion amplifies whichever opinion climate prevails. The discussion draws out the context variables that drive these results and how the lessons transfer to other low- and middle-income car markets, as the journal's guide asks of case studies.
+\textbf{Main findings.} (i) Current conditions give about 6\% EV sales in 2030; only 0.2\% of parameter combinations reach 30\%. (ii) A stand-alone Rs~1 million subsidy costs Rs~1.78 million per additional EV, because many subsidised buyers are not additional, whereas a levy-funded package reaches 37\% of sales and avoids 5~Mt of CO$_2$ at less than half the fiscal cost per tonne. (iii) Charging demand stays around 1\% of current generation and can be supplied from idle capacity. (iv) Attitudes and disappointment with real energy use limit what subsidies achieve, under both opinion models.
 
-\textbf{Relation to earlier work.} The attitude mechanism builds on the consumer-network models of Li, Jiao and Tang (2020, \textit{Energy Policy}) and Zhang et al.\ (2022, \textit{Energy}), both cited where the mechanism is introduced. This paper is new in five respects: (i) the first dynamic, calibrated model of EV adoption in Pakistan; (ii) late-2026 market data for real models, tariffs and fuel prices; (iii) two-way attitude change, in which owners' disappointment can reverse support; (iv) calibration to observed sales; and (v) policy packages evaluated against the NEV Policy targets. The work develops research begun in my unpublished master's thesis (China University of Petroleum (Beijing), 2022), supervised by Prof. Qi Zhang, who has agreed that I publish it as sole author; the model, data, analysis and text are new.
+\textbf{Relation to earlier work.} The attitude mechanism builds on the consumer-network models of Li, Jiao and Tang (2020, \textit{Energy Policy}) and Zhang et al.\ (2022, \textit{Energy}), both cited where it is introduced. The work develops research begun in my unpublished master's thesis (China University of Petroleum (Beijing), 2022), supervised by Prof. Qi Zhang, who has agreed that I publish it as sole author; the model, data, analysis and text are new. The code and data are openly available on GitHub.
 
-The manuscript has about 6,500 words in the main text, excluding the abstract, tables and references, with 12 figures and 2 tables. It has not been published and is not under consideration elsewhere, and I declare no competing interests. The use of generative AI tools is declared in the manuscript. Because the journal uses double-anonymized review, author details are in a separate title page and an anonymized copy of the code and data is provided as supplementary material.
+The manuscript has about 6,500 words of text, tables and captions, excluding references, with 11 figures, 3 tables and supplementary material. It has not been published and is not under consideration elsewhere. I declare no competing interests. The use of generative AI tools is declared in the manuscript.
 
 \textbf{Suggested reviewers} (none has collaborated with me):
 \begin{itemize}
-  \item Dr Milad Mehdizadeh, Norwegian University of Science and Technology, Norway, \texttt{milad.mehdizadeh@ntnu.no} (reviews of agent-based models of mobility transitions);
+  \item Dr Milad Mehdizadeh, Norwegian University of Science and Technology, Norway, \texttt{milad.mehdizadeh@ntnu.no} (agent-based models of mobility transitions);
   \item Dr Cristian Domarchi, Newcastle University, UK, \texttt{C.A.Domarchi2@newcastle.ac.uk} (EV demand forecasting and diffusion models);
   \item Dr Wen-Long Shang, Imperial College London, UK, \texttt{wenlong.shang12@imperial.ac.uk} (agent-based models of EV diffusion and charging subsidies);
   \item Prof.\ Margaret J.\ Eppstein, University of Vermont, USA, \texttt{Maggie.Eppstein@uvm.edu} (agent-based models of plug-in vehicle market penetration).

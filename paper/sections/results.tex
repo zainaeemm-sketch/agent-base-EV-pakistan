@@ -4,40 +4,27 @@
 
 \subsection{Baseline: current conditions fall far short of the targets}
 
-Under late-2026 prices and current policy, the EV share of new-car sales rises from \BaseSalesTwentySix{} in 2026 to \BaseSalesThirty{} in 2030, \BaseSalesThirtyFive{} in 2035 and \BaseSalesForty{} in 2040 (Fig.~\ref{fig:baseline}a). In 2030, 95\% of runs fall between \BaseSalesThirtyLo{} and \BaseSalesThirtyHi{}, so even the most favourable runs reach only a third of the 30\% target. Because cars are replaced only every eight years or so, the EV share of households' cars grows more slowly, to \BaseFleetThirty{} in 2030 and \BaseFleetForty{} in 2040 (Fig.~\ref{fig:baseline}b). Most of the growth after 2030 comes from falling EV prices rather than from changes in attitudes. The share of households with a positive attitude first rises from \BasePosTwentySix{} to \BasePosThirty{} in 2030 as positive views spread through the network, and then falls back to \BasePosForty{} by 2040. The fall happens because a growing number of owners, about four in ten under the baseline parameters, find their car's real energy use more than 20\% above the rated figure and pass on their disappointment.
+Under late-2026 prices and current policy, the EV share of new-car sales rises from \BaseSalesTwentySix{} in 2026 to \BaseSalesThirty{} in 2030 and \BaseSalesForty{} in 2040 (Fig.~\ref{fig:baseline}a). In 2030, 95\% of runs fall between \BaseSalesThirtyLo{} and \BaseSalesThirtyHi{}, a third of the 30\% target at best. Because cars are replaced only every eight years or so, the EV share of households' cars grows more slowly, to \BaseFleetForty{} in 2040 (Fig.~\ref{fig:baseline}b). The share of households with a positive attitude rises from \BasePosTwentySix{} to \BasePosThirty{} in 2030 and then falls back to \BasePosForty{} by 2040, because a growing number of owners, about four in ten, find their car's real energy use more than 20\% above the rated figure and pass on their disappointment.
 
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\linewidth]{fig03_baseline}
-  \caption{Baseline projection. (a) EV share of new-car sales; (b) EV share of the cars owned by simulated households. Lines are means of 100 runs; bands contain 95\% of runs.}
+  \caption{Baseline projection. (a) EV share of new-car sales; (b) EV share of households' cars. Lines are means of 100 runs; bands contain 95\% of runs.}
   \label{fig:baseline}
 \end{figure}
 
-\subsection{Purchase subsidies}
+\subsection{Economic levers}
 
-A purchase subsidy is the most direct lever for car buyers, and Pakistan does not currently offer one. A subsidy of Rs~0.5 million (about a tenth of an entry-level EV's price) raises the 2030 sales share to \SubHalfSalesThirty{}, and Rs~1 million raises it to \SubOneSalesThirty{} (Fig.~\ref{fig:subsidy}a). Even Rs~1.5 million, a third of the price of the cheapest EV, reaches only \SubOneHalfSalesThirty{} in 2030. Large subsidies also produce a boom and partial bust. With Rs~1.5 million, the sales share peaks at \SubOneHalfPeak{} in \SubOneHalfPeakYear{} and falls back to \SubOneHalfSalesForty{} by 2040, no higher than with Rs~1 million (\SubOneSalesForty). The reason is visible in Fig.~\ref{fig:subsidy}b: the faster EVs spread, the more disappointed owners there are, and the share of positive attitudes in 2040 falls from \BasePosForty{} without a subsidy to \SubOneHalfPosForty{} with Rs~1.5 million. Subsidies buy adoption, but they cannot by themselves sustain the attitudes on which further adoption depends.
+A purchase subsidy, which Pakistan does not offer for cars, is the most direct lever. Rs~0.5 million raises the 2030 sales share to \SubHalfSalesThirty{} and Rs~1 million to \SubOneSalesThirty{} (Fig.~\ref{fig:subsidy}a). Even Rs~1.5 million, a third of the price of the cheapest EV, reaches only \SubOneHalfSalesThirty{}, and it produces a boom and partial bust: sales peak at \SubOneHalfPeak{} in \SubOneHalfPeakYear{} and fall back to \SubOneHalfSalesForty{} by 2040, no higher than with Rs~1 million. The faster EVs spread, the more disappointed owners there are, and the share of positive attitudes in 2040 falls from \BasePosForty{} without a subsidy to \SubOneHalfPosForty{} with Rs~1.5 million (Fig.~\ref{fig:subsidy}b).
 
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\linewidth]{fig04_subsidy}
-  \caption{Effect of an EV purchase subsidy on (a) the EV share of new-car sales and (b) the share of households with a positive attitude towards EVs.}
+  \caption{Effect of an EV purchase subsidy on (a) the EV share of new-car sales and (b) the share of households with a positive attitude.}
   \label{fig:subsidy}
 \end{figure}
 
-\subsection{Charging prices and home-charging access}
-
-Public charging prices matter less than one might expect, because most simulated EV owners with home charging do 90\% of their charging at home. Capping the public price at Rs~64 per kWh, the station tariff plus the margin that NEPRA allowed before 2025, raises the 2030 sales share from \PubOneFiftySalesThirty{} (at Rs~150) to \PubSixtyFourSalesThirty{} and the 2040 share from \PubOneFiftySalesForty{} to \PubSixtyFourSalesForty{} (Fig.~\ref{fig:charging}a). Access to home charging matters more. If 90\% of car-buying households could charge at home rather than 30\%, the 2040 sales share would rise from \HomeLowSalesForty{} to \HomeHighSalesForty{} (Fig.~\ref{fig:charging}b). A lower home tariff (Rs~40 rather than Rs~50 per kWh) adds little, \HomeHighCheapSalesForty{} with 90\% access, because electricity is already much cheaper per kilometre than petrol. The binding constraint is the time and inconvenience cost of relying on public chargers, not the price of home electricity.
-
-\begin{figure}[!htbp]
-  \centering
-  \includegraphics[width=\linewidth]{fig05_charging}
-  \caption{Effect of (a) the public charging price and (b) access to home charging and the home electricity price.}
-  \label{fig:charging}
-\end{figure}
-
-\subsection{Petrol prices and the levy on petrol cars}
-
-Fuel prices are a powerful driver, which the 2026 price shock illustrates. If the petrol price had stayed at its January 2026 level of Rs~253 per litre, the 2030 EV sales share would be \PetrolLowSalesThirty{}; at Rs~350 it would be \PetrolMidSalesThirty{}, and if the April 2026 peak of Rs~458 persisted it would reach \PetrolPeakSalesThirty{} (Fig.~\ref{fig:prices}a). The levy on new petrol cars has a smaller effect at the rates discussed in Pakistan. Raising it from the current 1--3\% to 5\%, 10\% and 15\% lifts the 2030 sales share to \LevyFiveSalesThirty{}, \LevyTenSalesThirty{} and \LevyFifteenSalesThirty{}, and the 2040 share to \LevyFiveSalesForty{}, \LevyTenSalesForty{} and \LevyFifteenSalesForty{} (Fig.~\ref{fig:prices}b). A levy raises the price of petrol cars only once, at purchase, whereas a fuel price raises the cost of every kilometre driven, and households discount future costs heavily ($\rho=12\%$).
+Fuel prices are a strong driver. If petrol had stayed at its January 2026 price of Rs~253 per litre, the 2030 sales share would be \PetrolLowSalesThirty{}; if the April 2026 peak of Rs~458 persisted, \PetrolPeakSalesThirty{} (Fig.~\ref{fig:prices}a). The levy on new petrol cars has a smaller effect: raising it from 1--3\% to 5\%, 10\% and 15\% lifts the 2030 share to \LevyFiveSalesThirty, \LevyTenSalesThirty{} and \LevyFifteenSalesThirty{} (Fig.~\ref{fig:prices}b), because a levy raises the cost of a petrol car once, whereas a fuel price raises the cost of every kilometre. Charging matters less than expected. Capping the public price at Rs~64 per kWh raises the 2030 share from \PubOneFiftySalesThirty{} (at Rs~150) to \PubSixtyFourSalesThirty{}, because most owners charge mainly at home; extending home-charging access from 30\% to 90\% of households raises the 2040 share from \HomeLowSalesForty{} to \HomeHighSalesForty{} (Supplementary Fig.~S1).
 
 \begin{figure}[!htbp]
   \centering
@@ -46,68 +33,68 @@ Fuel prices are a powerful driver, which the 2026 price shock illustrates. If th
   \label{fig:prices}
 \end{figure}
 
-\subsection{Information campaigns}
+\subsection{Attitudes and information}
 
-The initial opinion climate has the largest effect of any single lever in the model (Fig.~\ref{fig:information}). When fewer than half of households start with a positive attitude, the weighted majority rule makes negative views prevail, and adoption stays negligible whatever the economics: with $a=0.3$ the 2040 sales share is \PropThreeSalesForty{}, and only \PropThreePosForty{} of households are positive by then. With $a=0.5$, attitudes are roughly balanced and the 2040 sales share is \PropFiveSalesForty{}. With $a=0.7$, positive views dominate and the share reaches \PropSevenSalesForty{}, with \PropSevenPosForty{} of households positive in 2040. The response is strongly non-linear. Moving the opinion climate from slightly negative to slightly positive matters far more than making an already positive climate more positive, which mirrors the threshold effect reported by \citet{Li2020}. For Pakistan, where survey evidence suggests interest is already above half \citep{LeeJ2021}, the priority is to keep the opinion climate from tipping, for instance through accurate information about real-world energy use, rather than to maximise enthusiasm.
+The initial opinion climate has the largest effect of any single lever (Fig.~\ref{fig:information}). With $a=0.3$, the 2040 sales share is \PropThreeSalesForty{}; with $a=0.5$, \PropFiveSalesForty{}; with $a=0.7$, \PropSevenSalesForty{}. Under the threshold rule the response is strongly non-linear around $a=0.5$, where the weighted majority switches sign. More social discussion, represented by more neighbours per household, amplifies whichever opinion prevails: raising $K$ from 4 to 100 increases the 2040 EV share of cars from \SocPosKFour{} to \SocPosKHundred{} when $a=0.6$ but cuts it from \SocNegKFour{} to \SocNegKHundred{} when $a=0.4$, the complex-contagion result of \citet{Centola2007} and \citet{Watts2002}. Adoption also collapses when households need more reassurance: with $\theta=0.6$ the 2040 share of cars is \ThrSix{}, against \ThrFive{} with $\theta=0.5$ (Supplementary Figs.~S2--S3).
 
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\linewidth]{fig06_information}
-  \caption{Effect of the initial share of positive attitudes $a$, representing public awareness campaigns, on (a) the EV share of new-car sales and (b) the share of households with a positive attitude.}
+  \caption{Effect of the initial share of positive attitudes $a$, representing information campaigns, on (a) the EV share of new-car sales and (b) the share of households with a positive attitude.}
   \label{fig:information}
 \end{figure}
 
-\subsection{Social discussion}
+\subsection{Policy packages}
 
-More social discussion, represented by more network neighbours per household, amplifies whichever opinion already prevails (Fig.~\ref{fig:social}). In a positive climate ($a=0.6$), raising $K$ from 4 to 100 increases the 2040 EV share of households' cars from \SocPosKFour{} to \SocPosKHundred{}, because with many contacts each household sees the positive national majority. In a negative climate ($a=0.4$), the same change cuts the 2040 share from \SocNegKFour{} to \SocNegKHundred{}: with few contacts, local clusters of positive households survive and adopt, but with many contacts every household sees the negative majority and the clusters dissolve. This is the complex-contagion result of \citet{Centola2007} and \citet{Watts2002} applied to EV attitudes, and it refines the finding of \citet{Li2020} that expanding social discussion has two sides. Whether online forums and car-buying websites help or hinder EV adoption depends on the opinion climate they amplify.
-
-\begin{figure}[!htbp]
-  \centering
-  \includegraphics[width=0.62\linewidth]{fig07_social}
-  \caption{Effect of the number of network neighbours $K$, representing the intensity of social discussion, on the EV share of households' cars in 2040, in a positive and a negative initial opinion climate.}
-  \label{fig:social}
-\end{figure}
-
-\subsection{Risk aversion and disappointment with real energy use}
-
-Adoption is very sensitive to how much reassurance households need before they turn positive (Fig.~\ref{fig:threshold}). With the baseline tolerance $\tau=1.2$, the 2040 EV share of households' cars is \ThrThree{} when $\theta=0.3$ and \ThrFive{} when $\theta=0.5$, but it collapses to \ThrSix{} when $\theta=0.6$ and \ThrSeven{} when $\theta=0.7$. Above $\theta=0.5$, a negative household needs a clear positive majority among its friends before it changes its mind, while a positive household still turns negative when half its friends are negative, so negative views gradually take over. Tolerance of the consumption gap matters less but in the expected direction: at $\theta=0.5$, the 2040 share is \ThrFiveTauLow{} when owners tolerate only a 10\% gap and \ThrFiveTauHigh{} when they tolerate 40\%. Both parameters describe how consumers process information, so measures that reduce perceived risk, such as test drives, battery warranties and honest consumption labels, act on a margin where adoption is fragile.
-
-\begin{figure}[!htbp]
-  \centering
-  \includegraphics[width=0.62\linewidth]{fig09_threshold}
-  \caption{EV share of households' cars in 2040 as a function of the attitude-change threshold $\theta$ (risk aversion), for different tolerances $\tau$ of the gap between real and rated energy use.}
-  \label{fig:threshold}
-\end{figure}
-
-\subsection{Combining purchase subsidies and charging prices}
-
-Purchase subsidies and public charging prices work largely additively (Fig.~\ref{fig:combined}). Without a subsidy, cutting the public price from Rs~150 to Rs~64 per kWh raises the 2030 sales share from \CombZeroOneFifty{} to \CombZeroSixtyFour{}; with a Rs~1 million subsidy, the same cut raises it from \CombOneOneFifty{} to \CombOneSixtyFour{}. Only the most generous combination tested, a Rs~1.5 million subsidy with charging capped at Rs~64 per kWh, reaches the 2030 target, at \CombOneHalfSixtyFour{}.
-
-\begin{figure}[!htbp]
-  \centering
-  \includegraphics[width=\linewidth]{fig08_combined}
-  \caption{Combined effect of an EV purchase subsidy and the public charging price on (a) the EV share of new-car sales in 2030 and (b) the EV share of households' cars in 2040.}
-  \label{fig:combined}
-\end{figure}
-
-\subsection{Policy packages and the NEV Policy targets}
-
-A broader package reaches the 2030 target with a smaller subsidy (Fig.~\ref{fig:packages}). An economic package of a Rs~1 million subsidy, a Rs~64 per kWh public charging price and a 10\% levy on petrol cars brings the 2030 sales share to \PkgEcoSalesThirty{}. Adding home-charging access for 90\% of households raises it to \PkgEcoHomeSalesThirty{}, and adding an information campaign that raises the initial positive share to 0.7 brings it to \PkgFullSalesThirty{}, with 95\% of runs above \PkgFullSalesThirtyLo{}. Even this full package does not reach the 2040 target of 90\%: the sales share peaks at \PkgFullPeak{} in the mid-2030s and settles at \PkgFullSalesForty{} in 2040, as disappointed owners accumulate and attitudes weaken. Meeting the later target would require either cheaper, longer-range EVs than those assumed or real energy use much closer to the advertised figures.
+An economic package of a Rs~1 million subsidy, a Rs~64 per kWh public charging price and a 10\% levy brings the 2030 sales share to \PkgEcoSalesThirty{} (Fig.~\ref{fig:packages}). Adding home-charging access for 90\% of households raises it to \PkgEcoHomeSalesThirty{}, and adding an information campaign ($a=0.7$) to \PkgFullSalesThirty{}, with 95\% of runs above \PkgFullSalesThirtyLo{}. Even the full package misses the 2040 target of 90\%: sales peak at \PkgFullPeak{} in the mid-2030s and settle at \PkgFullSalesForty{} as disappointed owners accumulate.
 
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\linewidth]{fig11_packages}
-  \caption{EV share of new-car sales under policy packages compared with the NEV Policy targets. Economic package: Rs~1 million subsidy, Rs~64/kWh public charging, 10\% levy on petrol cars. Bands contain 95\% of runs.}
+  \caption{EV share of new-car sales under policy packages compared with the NEV Policy targets. Economic package: Rs 1 million subsidy, Rs 64/kWh public charging, 10\% levy on petrol cars. Bands contain 95\% of runs.}
   \label{fig:packages}
 \end{figure}
 
-\subsection{Sensitivity analysis}\label{sec:sens}
+\subsection{Energy, emissions and fiscal outcomes}\label{sec:energy}
 
-Fig.~\ref{fig:sensitivity} shows how the 2040 EV share of households' cars changes when each uncertain parameter is set to a low or high value while the others stay at baseline. The assumed rate of EV price decline dominates: with 2\% a year the 2040 share is \SensTopLow{}, with 6\% it is \SensTopHigh{}. The calibrated barrier $\xi$ comes next, giving \SensAscLow{} when 20\% higher and \SensAscHigh{} when 20\% lower, followed by the logit scale, the quality value $\lambda$ and annual driving distance. Several parameters that matter for the TCO, such as the discount rate (\SensDiscLow{}--\SensDiscHigh{}), the charging time cost and the weight of owners' opinions, change the result by less than two percentage points. The qualitative conclusions, that current conditions fall far short of the 2030 target and that only combined packages reach it, hold across all tested values except the most optimistic price decline, which on its own still stays below the 2030 target because its effect builds up gradually.
+Electricity demand from EVs stays small. In the baseline, EVs draw \BaseGWhThirty~GWh in 2030 and \BaseGWhForty~GWh in 2040; under the full package, \PkgFullGWhForty~GWh in 2040, about \PkgFullGenShareForty{} of the electricity generated in 2024--25 (Fig.~\ref{fig:energy}a). Because this electricity can come from plants that are already paid for, at the average capacity charge it would contribute about Rs~\PkgFullCapRecovered{} billion towards fixed capacity costs over 2026--2040, against Rs~\BaseCapRecovered{} billion in the baseline.
+
+Relative to the baseline, the full package saves \PkgFullPetrolSavedCum{} billion litres of petrol over 2026--2040, worth US\$\PkgFullImportSavedCum{} billion of imports, and avoids \PkgFullCOtwoCum{}~Mt of CO$_2$ net of power-sector emissions (\PkgFullCOtwoCumLowGrid~Mt at the 2025 grid intensity). Annual savings reach \PkgFullCOtwoForty{}~kt by 2040 (Fig.~\ref{fig:energy}b). A Rs~1 million subsidy alone avoids \SubOneCOtwoCum{}~Mt and saves \SubOnePetrolSavedCum{} billion litres.
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\linewidth]{fig12_sensitivity}
-  \caption{One-at-a-time sensitivity of the 2040 EV share of households' cars. Bars show the change from the baseline when each parameter takes its low or high value.}
-  \label{fig:sensitivity}
+  \includegraphics[width=\linewidth]{fig13_energy}
+  \caption{(a) Electricity drawn by EVs in the car-buying segment, including charging losses and real-world consumption; bands contain 95\% of runs. (b) Net CO$_2$ avoided relative to the baseline (petrol saved minus emissions from extra electricity at 346~gCO$_2$/kWh).}
+  \label{fig:energy}
+\end{figure}
+
+The fiscal picture differs sharply between instruments (Fig.~\ref{fig:costeffect}). A Rs~1 million subsidy costs Rs~\SubOneSubsidyCum{} billion over 2026--2040, but only \SubOneAdditionalShare{} of the subsidised cars are additional: the rest would have been bought anyway. The subsidy therefore costs Rs~\SubOneSubPerExtraEV{} million per additional EV, more than the subsidy itself, and with Rs~\SubOneTaxLostCum{} billion of petrol taxes forgone, the net fiscal cost is Rs~\SubOneNetPerTonne{} per tonne of CO$_2$ avoided. Larger subsidies are worse: Rs~1.5 million costs Rs~\SubOneHalfSubPerExtraEV{} million per additional EV. A 15\% levy on petrol cars, by contrast, raises Rs~\LevyFifteenLevyCum{} billion while avoiding \LevyFifteenCOtwoCum{}~Mt. In the economic package the levy funds most of the subsidy, so the net cost falls to Rs~\PkgEconNetPerTonne{} per tonne; the full package costs Rs~\PkgFullNetPerTonne{} per tonne while avoiding the most CO$_2$. Wider home-charging access is almost free to the budget (Rs~\HomeNinetyNetCostCum{} billion of forgone petrol tax), although its private installation cost is not counted here.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.8\linewidth]{fig14_costeffect}
+  \caption{Cumulative net CO$_2$ avoided and net fiscal cost (subsidy paid plus petrol tax forgone minus extra levy revenue), 2026--2040, relative to the baseline. Points below zero raise net revenue.}
+  \label{fig:costeffect}
+\end{figure}
+
+\subsection{Global sensitivity analysis}\label{sec:sens}
+
+Across the \SobolSamples{} parameter combinations, the 2030 EV sales share under current policy averages \SobolSalesThirtyMean{}, with 90\% of combinations between \SobolSalesThirtyPFive{} and \SobolSalesThirtyPNinetyFive{}; only \SobolSalesThirtyShareTarget{} reach the 30\% target. The conclusion that current conditions fall far short is therefore robust. The 2030 share is most sensitive to the logit scale ($S_T=\SobolSalesThirtySTMu$), the initial opinion climate ($S_T=\SobolSalesThirtySTA$), the calibrated barrier $\xi$ (\SobolSalesThirtySTXi) and the EV price decline (\SobolSalesThirtySTG) (Fig.~\ref{fig:sobol}a). By 2040 the EV price decline ($S_T=\SobolFleetFortySTG$) and the opinion climate (\SobolFleetFortySTA) dominate, followed by the attitude threshold (\SobolFleetFortySTTheta) (Fig.~\ref{fig:sobol}b). Economic parameters that enter the TCO, such as the discount rate and the charging time cost, have total indices below 0.05. First-order indices sum to \SobolSalesThirtySumSOne{} for the 2030 outcome and \SobolFleetFortySumSOne{} for the 2040 outcome, so most of the variance comes from parameters acting alone, and interactions grow in importance over time.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig15_sobol}
+  \caption{Sobol first-order ($S_1$) and total-order ($S_T$) indices for (a) the EV share of new-car sales in 2030 and (b) the EV share of households' cars in 2040 under current policy. Error bars are 95\% bootstrap intervals of $S_T$.}
+  \label{fig:sobol}
+\end{figure}
+
+\subsection{Robustness to the opinion model}
+
+Replacing the threshold rule with continuous attitudes leaves the policy results almost unchanged (Fig.~\ref{fig:robust}a): the 2030 sales share is \RobContBaseSalesThirty{} in the baseline (\RobThrBaseSalesThirty{} under the threshold rule), \RobContSubOneSalesThirty{} with a Rs~1 million subsidy (\RobThrSubOneSalesThirty) and \RobContPkgSalesThirty{} with the full package (\RobThrPkgSalesThirty). The response to the opinion climate is smoother but still strong: moving $a$ from 0.3 to 0.7 raises the 2040 EV share of cars from \RobContAThreeFleetForty{} to \RobContASevenFleetForty{}, against \RobThrAThreeFleetForty{} to \RobThrASevenFleetForty{} under the threshold rule (Fig.~\ref{fig:robust}b). The tipping point at $a=0.5$ is thus partly a feature of the threshold rule, but the importance of the opinion climate is not.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig16_robustness}
+  \caption{Threshold rule versus continuous attitudes. (a) EV share of new-car sales in 2030 under key scenarios; (b) EV share of households' cars in 2040 against the initial share of positive attitudes. Means of 100 runs.}
+  \label{fig:robust}
 \end{figure}

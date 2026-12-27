@@ -2,14 +2,4 @@
 \section{Model code and reproducibility}\label{app:code}
 %% =============================================================================
 
-The reference implementation is a Python package (\texttt{evabm}) of about 300 lines. The repository contains:
-\begin{itemize}
-  \item \texttt{evabm/params.py}: every parameter and vehicle, with its unit and source;
-  \item \texttt{evabm/model.py}: the agent-based model (Section~\ref{sec:model});
-  \item \texttt{scripts/calibrate.py}: calibration of the EV barrier $\xi$;
-  \item \texttt{scripts/run\_scenarios.py}: all policy experiments and the sensitivity analysis (100 runs each);
-  \item \texttt{scripts/make\_figures.py}, \texttt{make\_diagrams.py}, \texttt{export\_tables.py}: every figure, table and number in this paper;
-  \item \texttt{tests/}: the verification tests described in Section~\ref{sec:calib};
-  \item \texttt{netlogo/ev\_adoption\_pakistan.nls}: an experimental NetLogo~6.4 port of the same rules for interactive exploration; it was not used to produce the results.
-\end{itemize}
-Running \texttt{make all} (or the scripts in that order) regenerates all results in about three minutes on a laptop.
+The model is a Python package (\texttt{evabm}) with scripts for calibration, the policy experiments, the energy and fiscal accounting, the Sobol analysis, the robustness checks and every figure, table and number in this paper, together with automated verification tests. Running \texttt{make all} regenerates all results. An experimental NetLogo~6.4 port is included for interactive exploration but was not used for the results.

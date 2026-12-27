@@ -3,7 +3,7 @@
 #   make test      run the verification tests
 PY ?= python3
 
-all: calibrate scenarios figures tables paper-figures
+all: calibrate scenarios energy sobol robustness figures tables paper-figures
 
 calibrate:
 	$(PY) scripts/calibrate.py
@@ -11,12 +11,25 @@ calibrate:
 scenarios:
 	$(PY) scripts/run_scenarios.py --reps 100
 
+energy:
+	$(PY) scripts/energy_outcomes.py --reps 100
+
+sobol:
+	$(PY) scripts/global_sensitivity.py --n 1024 --reps 6 --procs 2
+
+robustness:
+	$(PY) scripts/robustness.py
+
 figures:
 	$(PY) scripts/make_figures.py
 	$(PY) scripts/make_diagrams.py
+	$(PY) scripts/make_energy_figures.py
+	$(PY) scripts/make_graphical_abstract.py
 
 tables:
 	$(PY) scripts/export_tables.py
+	$(PY) scripts/export_energy_numbers.py
+	$(PY) scripts/export_supplementary.py
 
 paper-figures:
 	mkdir -p paper/figures
@@ -25,4 +38,4 @@ paper-figures:
 test:
 	$(PY) -m pytest -q
 
-.PHONY: all calibrate scenarios figures tables paper-figures test
+.PHONY: all calibrate scenarios energy sobol robustness figures tables paper-figures test

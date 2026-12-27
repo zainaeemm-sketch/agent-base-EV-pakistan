@@ -54,3 +54,23 @@ def test_reproducible_with_seed():
     a = EVAdoptionModel(Params(), seed=42).run()
     b = EVAdoptionModel(Params(), seed=42).run()
     assert np.array_equal(a.fleet_share, b.fleet_share)
+
+
+def test_energy_accounting_consistent():
+    """No EVs -> no EV electricity; petrol use is positive and EV use non-negative."""
+    from evabm import Params
+    from evabm.model import EVAdoptionModel
+    r = EVAdoptionModel(Params(init_positive=0.0, init_ev_share=0.0, attitude_noise=0.0), seed=3).run()
+    assert (r.ev_kwh == 0).all()
+    assert (r.petrol_l > 0).all()
+    r2 = EVAdoptionModel(Params(), seed=3).run()
+    assert (r2.ev_kwh >= 0).all() and r2.ev_kwh[-1] > 0
+    assert np.allclose(r2.model_counts.sum(axis=1), r2.n_bought)
+
+
+def test_continuous_opinion_model_runs():
+    from evabm import Params
+    from evabm.model import EVAdoptionModel
+    r = EVAdoptionModel(Params(opinion_model="continuous", ev_asc=2.35e6), seed=5).run()
+    assert ((r.positive_share >= 0) & (r.positive_share <= 1)).all()
+    assert np.nanmax(r.sales_share) > 0
