@@ -33,10 +33,11 @@ NATIONAL_SALES_2026 = 148_023      # passenger cars sold FY2024-25 (PAMA2025)
 PETROL_CO2 = 2.3                   # kg CO2 per litre burnt (NRCan2014)
 GRID_CO2 = 0.346                   # kg CO2 per kWh, Pakistan 2024 (LowCarbonPower2026, from Ember/EIA/IEA)
 GRID_CO2_LOW = 0.245               # kg CO2 per kWh, Pakistan 2025 (same source; sensitivity)
+GRID_CO2_MARGIN = 0.453            # kg CO2 per kWh, combined-margin factor for Pakistan (IFI2019; sensitivity)
 IMPORT_USD_PER_L = (82.70 + 29.87) / 158.987   # petrol benchmark + premium, Dec 2026 (BR2026import)
 PETROL_TAX_PKR_PER_L = 80 + 5 + 20.56          # petroleum levy + climate levy + customs duty (BR2026import)
-CAPACITY_CHARGE_PKR_PER_KWH = 14.3             # average capacity charge FY2025 (NEPRA2026PPE)
-NATIONAL_GENERATION_GWH = 90_145               # FY2024-25 generation (Dawn2025survey)
+CAPACITY_CHARGE_PKR_PER_KWH = 14.3             # average capacity charge FY2025 (NEPRA2026PER)
+NATIONAL_GENERATION_GWH = 126_705              # FY2024-25 full-year generation (PES2026, Table 14.2)
 
 SCENARIOS = [
     ("Baseline", {}),
@@ -89,6 +90,7 @@ def main() -> None:
         extra_kwh = (r["ev_kwh"] - b["ev_kwh"].mean(0)) * scale
         co2_avoided = (petrol_saved * PETROL_CO2 - extra_kwh * GRID_CO2) / 1e3      # tonnes
         co2_avoided_lo = (petrol_saved * PETROL_CO2 - extra_kwh * GRID_CO2_LOW) / 1e3
+        co2_avoided_mg = (petrol_saved * PETROL_CO2 - extra_kwh * GRID_CO2_MARGIN) / 1e3
         subsidy = p.ev_subsidy * ev_sales                          # PKR
         tax_lost = petrol_saved * PETROL_TAX_PKR_PER_L
         levy = levy_revenue(p, r) * scale
@@ -118,6 +120,9 @@ def main() -> None:
             import_saved_cum_busd=m(petrol_saved.sum(1)) * IMPORT_USD_PER_L / 1e9,
             co2_avoided_cum_mt=m(cum_co2) / 1e6,
             co2_avoided_cum_mt_lowgrid=m(co2_avoided_lo.sum(1)) / 1e6,
+            co2_avoided_cum_mt_margin=m(co2_avoided_mg.sum(1)) / 1e6,
+            breakeven_grid_g_per_kwh=(1e3 * PETROL_CO2 * m(petrol_saved.sum(1)) / m(extra_kwh.sum(1))
+                                      if m(extra_kwh.sum(1)) > 1e6 else np.nan),
             co2_avoided_2040_kt=m(co2_avoided[:, years == 2040]) / 1e3,
             subsidy_cum_bn_pkr=m(subsidy.sum(1)) / 1e9,
             tax_lost_cum_bn_pkr=m(tax_lost.sum(1)) / 1e9,
@@ -131,6 +136,8 @@ def main() -> None:
                                            if row["extra_evs_k"] > 0.5 and row["subsidy_cum_bn_pkr"] > 0 else np.nan)
         row["net_cost_per_tco2_pkr"] = (row["net_fiscal_cost_cum_bn_pkr"] * 1e9 / (row["co2_avoided_cum_mt"] * 1e6)
                                         if row["co2_avoided_cum_mt"] > 0.01 else np.nan)
+        row["net_cost_per_tco2_margin_pkr"] = (row["net_fiscal_cost_cum_bn_pkr"] * 1e9 / (row["co2_avoided_cum_mt_margin"] * 1e6)
+                                               if row["co2_avoided_cum_mt_margin"] > 0.01 else np.nan)
         rows.append(row)
 
     out = ROOT / "results"

@@ -26,6 +26,8 @@ NEV Policy targets: 30% of new-vehicle sales by 2030, 90% by 2040. Every number 
 | Economic package | 2.31 | 3.61 | 317 | 87,876 |
 | Full package | 3.25 | 5.02 | 640 | 127,422 |
 
+CO2 uses the 2024 average grid intensity (346 g/kWh); `results/energy_outcomes.csv` also reports the 2025 average (245 g/kWh), the IFI combined-margin factor (453 g/kWh, about 4.3 Mt for the full package) and the break-even grid intensity (about 1,050 g/kWh).
+
 A Sobol global sensitivity analysis (`scripts/global_sensitivity.py`, about 16,000 parameter combinations) and a continuous-attitude opinion model (`scripts/robustness.py`) test the robustness of these results.
 
 ## Repository layout

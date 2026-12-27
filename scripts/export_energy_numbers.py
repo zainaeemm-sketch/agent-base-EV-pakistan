@@ -48,6 +48,11 @@ def main() -> None:
         M[f"{k}ImportSavedCum"] = f"{r.import_saved_cum_busd:.1f}"
         M[f"{k}COtwoCum"] = f"{r.co2_avoided_cum_mt:.1f}"
         M[f"{k}COtwoCumLowGrid"] = f"{r.co2_avoided_cum_mt_lowgrid:.1f}"
+        M[f"{k}COtwoCumMargin"] = f"{r.co2_avoided_cum_mt_margin:.1f}"
+        if pd.notna(r.breakeven_grid_g_per_kwh):
+            M[f"{k}BreakEvenGrid"] = num(r.breakeven_grid_g_per_kwh)
+        if pd.notna(r.net_cost_per_tco2_margin_pkr):
+            M[f"{k}NetPerTonneMargin"] = num(r.net_cost_per_tco2_margin_pkr / 1e3) + "{,}000"
         M[f"{k}COtwoForty"] = num(r.co2_avoided_2040_kt)
         M[f"{k}SubsidyCum"] = num(r.subsidy_cum_bn_pkr)
         M[f"{k}TaxLostCum"] = num(r.tax_lost_cum_bn_pkr)

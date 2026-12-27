@@ -58,24 +58,26 @@ A household that cannot afford any new car it would consider buys a used petrol 
 
 \subsection{Energy, emissions and fiscal accounting}\label{sec:accounting}
 
-Each year the model records the electricity drawn by every EV, using the owner's real consumption $r_i e_q$ and a charging efficiency of 90\%, and the petrol burnt by every petrol car; cars bought before 2026 or second-hand are assumed to do 14~km per litre. Simulated households are scaled to the national market by setting simulated new-car purchases in 2026 equal to the 148,023 cars sold in fiscal year 2024--25 \citep{PAMA2025}, which gives \ScaleCars{} cars per agent and \CarsRepresented{} cars in the car-buying segment. The scale is held fixed, so the results exclude market growth. Outcomes are compared with the baseline using the factors in Table~\ref{tab:factors}. Fiscal effects comprise the subsidy paid on every EV sold, petrol taxes lost on the petrol displaced, and extra levy revenue on petrol cars. Net CO$_2$ avoided counts tailpipe petrol emissions saved minus emissions from the extra electricity. All monetary values are in real late-2026 rupees and are cumulated, undiscounted, over 2026--2040.
+Each year the model records the electricity drawn by every EV, using the owner's real consumption $r_i e_q$ and a charging efficiency of 90\%, and the petrol burnt by every petrol car; cars bought before 2026 or second-hand are assumed to do 14~km per litre. Simulated households are scaled to the national market by setting simulated new-car purchases in 2026 equal to the 148,023 cars sold in fiscal year 2024--25 \citep{PAMA2025}, which gives \ScaleCars{} cars per agent and \CarsRepresented{} cars in the car-buying segment. The scale is held fixed, so the results exclude market growth. Outcomes are compared with the baseline using the factors in Table~\ref{tab:factors}. Fiscal effects comprise the subsidy paid on every EV sold, petrol taxes lost on the petrol displaced, and extra levy revenue on petrol cars. Net CO$_2$ avoided counts tailpipe petrol emissions saved minus emissions from the extra electricity. Because charging may be met by the fossil plants at the margin rather than by the average mix, emissions are also computed with the combined-margin factor that international finance institutions use for Pakistani grid projects \citep{IFI2019}. All monetary values are in real late-2026 rupees and are cumulated, undiscounted, over 2026--2040.
 
 \begin{table}[!htbp]
 \centering\linespread{1}\selectfont
 \caption{Factors used to convert simulated energy use into national outcomes.}
 \label{tab:factors}
 \small
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X r l@{}}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X r >{\raggedright\arraybackslash}p{0.36\linewidth}@{}}
 \toprule
 Factor & Value & Source \\
 \midrule
 Passenger cars sold, FY2024--25 (scaling) & 148,023 & \citet{PAMA2025} \\
 CO$_2$ from burning petrol & 2.3 kg/L & \citet{NRCan2014} \\
-Grid carbon intensity, 2024 (2025 in sensitivity) & 346 (245) g/kWh & \citet{LowCarbonPower2026} \\
+Grid carbon intensity, 2024 average & 346 g/kWh & \citet{LowCarbonPower2026} \\
+\quad 2025 average (sensitivity) & 245 g/kWh & \citet{LowCarbonPower2026} \\
+\quad Combined margin (sensitivity) & 453 g/kWh & \citet{IFI2019} \\
 Petrol import cost (benchmark plus premium) & US\$\ImportUSDperL/L & \citet{BR2026import} \\
 Petrol taxes (levy, climate levy, customs duty) & Rs \PetrolTaxPerL/L & \citet{BR2026tax} \\
-Average capacity charge, FY2024--25 & Rs 14.3/kWh & \citet{Profit2026NEPRA} \\
-Electricity generated, FY2024--25 & 90,145 GWh & \citet{Dawn2025survey} \\
+Average capacity charge, FY2024--25 & Rs 14.3/kWh & \citet{NEPRA2026PER} \\
+Electricity generated, FY2024--25 & 126,705 GWh & \citet{PES2026} \\
 EV charging efficiency & 90\% & assumption \\
 \bottomrule
 \end{tabularx}
@@ -83,7 +85,9 @@ EV charging efficiency & 90\% & assumption \\
 
 \subsection{Calibration, verification and validation}\label{sec:calib}
 
-Prices, tariffs and the discount rate come from Pakistani data for 2025--26; behavioural parameters come from the literature or are assumptions, and all are varied in the uncertainty analysis. The constant $\xi$ was calibrated by bisection so that the mean EV share of new-car sales in 2026 across 100 runs equals 2.5\%, the middle of the 2--3\% range implied by industry figures \citep{Reuters2025BYD,APP2025}. The calibrated value, Rs~\CalibXi{} million, is about half the price of an entry-level EV, consistent with survey evidence that Pakistani buyers are interested in EVs but hesitant to buy one \citep{LeeJ2021}.
+Prices, tariffs and the discount rate come from Pakistani data for 2025--26; behavioural parameters come from the literature or are assumptions, and all are varied in the uncertainty analysis. The constant $\xi$ was calibrated by bisection so that the mean EV share of new-car sales in 2026 across 100 runs equals 2.5\%, the middle of the 2--3\% range implied by industry figures \citep{Reuters2025BYD,APP2025}. The calibrated value, Rs~\CalibXi{} million, is about half the price of an entry-level EV.
+
+Published surveys of Pakistani consumers, though none is representative of all car buyers, support this set-up. The initial positive share $a=0.60$ matches the more than 60\% of 359 online respondents in Lahore who would consider an EV \citep{LeeJ2021}. In a survey of 402 travellers in Lahore, attitudes and the views of family and friends predicted the intention to buy one \citep{Javid2022}, supporting attitude spread over a social network. In an online survey of more than 29,000 users of Pakistan's largest car portal, 88\% knew about EVs, yet the prices most often named for an EV were Rs~2.5--4.0 million in 2022 rupees \citep{PakWheels2022}, close to a small petrol car's price; $\xi$ represents this gap between interest and willingness to pay.
 
 Automated boundary tests verify that no EV is bought without positive attitudes, that negative attitudes never turn positive with an unreachable threshold, that a large subsidy or high petrol price raises adoption, that unaffordable cars are never assigned, and that runs with the same seed are identical. Each scenario is run 100 times; results are reported as means and 2.5th--97.5th percentiles. Increasing the population to 10,000 households leaves the 2030 baseline sales share unchanged (\SizeTenKSalesThirty{} against \SizeOneKSalesThirty).
 
