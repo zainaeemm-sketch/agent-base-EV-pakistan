@@ -1,0 +1,8 @@
+Title:
+Can Pakistan reach its electric car target? Adoption, emissions and fiscal costs
+
+Abstract:
+Pakistan aims for electric vehicles to make up 30% of new-vehicle sales by 2030, yet they were about 2–3% of car sales in 2025. This study develops an agent-based model in which households compare ownership costs and form attitudes through friends and owners' real-world energy use, with parameters estimated by approximate Bayesian computation from published evidence and Pakistani sales data. Under current conditions, electric cars reach 5.8% of new-car sales in 2030, and no calibrated parameter set meets the target. A 1 million rupee purchase subsidy raises this to 15% but costs 1.62 million rupees per additional electric car. A levy-funded package with cheaper charging, wider home charging and information campaigns reaches 32% and avoids 4.8 million tonnes of CO2 by 2040, using under 1% of current electricity generation. Levy-funded incentives combined with home charging and accurate consumption information cut emissions at the lowest fiscal cost.
+
+Keywords:
+Electric vehicle adoption; Agent-based model; Approximate Bayesian computation; Transport CO2 emissions; Fiscal cost; Pakistan
