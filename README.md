@@ -1,6 +1,6 @@
 # Electric car adoption in Pakistan: an agent-based model
 
-This repository contains the model, data, results and paper for **"Can Pakistan reach its electric car target? Adoption, energy, emissions and fiscal outcomes from an agent-based model"**, prepared for *Energy* (Elsevier). The earlier version prepared for *Case Studies on Transport Policy* is kept on the branch `cstp-v1`.
+This repository contains the model, data, results and paper for **"Can Pakistan reach its electric car target? Adoption, emissions and fiscal costs"**, prepared for *Energy* (Elsevier). The earlier version prepared for *Case Studies on Transport Policy* is kept on the branch `cstp-v1`.
 
 The model simulates 1,000 car-buying households on a small-world social network from 2026 to 2040. Each household compares the total cost of ownership of ten car models on sale in Pakistan in late 2026 (five battery-electric, five petrol) and chooses with bounded rationality. It forms its attitude towards EVs from its friends and from EV owners' experience of real-world energy use. Its uncertain parameters are estimated by approximate Bayesian computation (ABC) from literature priors and Pakistani sales data (the 2026 EV share of new-car sales, about 2.5%, and the split of petrol-car sales), and the model is used to test purchase subsidies, charging prices, home-charging access, petrol prices, levies on petrol cars, information campaigns and the intensity of social discussion against the targets of Pakistan's NEV Policy 2025–30.
 
