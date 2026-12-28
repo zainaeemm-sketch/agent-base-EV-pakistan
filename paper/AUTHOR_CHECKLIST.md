@@ -21,8 +21,8 @@ Transferred from *Energy* (EGY-D-26-31914) on 28 December 2026 and adapted to th
 
 ## Only you can do these
 
-- [ ] Replace `[your e-mail address]` and `[Department]` in `main.tex` and `cover_letter.tex`.
+- [x] Author details filled in (zain.naeem@unipa.it; PhD programme in Energy, University of Palermo).
 - [ ] In Editorial Manager (https://www.editorialmanager.com/TRD/ → Submissions Sent Back to Author → Edit Submission), paste the title and abstract exactly as in `ABSTRACT_FOR_SUBMISSION_SYSTEM.txt`, and update the keywords.
 - [ ] Choose the **Subscription** publishing option (no publication charge), not open access.
-- [ ] Replace the files: manuscript (LaTeX source and PDF), highlights, cover letter, supplementary material; graphical abstract is optional.
+- [ ] Upload `Title_page.docx` as "Title Page (with Author Details)". Replace the files: manuscript (LaTeX source and PDF), highlights, cover letter, supplementary material; graphical abstract is optional.
 - [ ] Check the suggested reviewers' current addresses.
