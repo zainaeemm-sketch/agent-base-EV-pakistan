@@ -1,34 +1,43 @@
 %% =============================================================================
-%% COVER LETTER (Energy) -- compile on its own and upload as "Cover letter".
-%% Fill in the [bracketed] fields.
+%% COVER LETTER (Transportation Research Part D) -- compile on its own and
+%% upload as "Cover letter". Fill in the [bracketed] fields.
 %% =============================================================================
 \documentclass[11pt]{letter}
 \usepackage[T1]{fontenc}
-\usepackage[margin=2.4cm]{geometry}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
 \signature{Zain Naeem}
 \address{Zain Naeem\\ PhD student, [Department]\\ University of Palermo, Palermo, Italy\\ E-mail: [your e-mail address]}
 \date{\today}
 
 \begin{document}
-\begin{letter}{The Editors\\ \textit{Energy}}
+\begin{letter}{The Editors\\ \textit{Transportation Research Part D: Transport and Environment}}
 
 \opening{Dear Editors,}
 
-I submit the manuscript \textbf{``Can Pakistan reach its electric car target? Adoption, energy, emissions and fiscal outcomes from an agent-based model''} for consideration as a Full Length Article in \textit{Energy}, in the section Energy and Transportation (or Energy Policy).
+I submit the manuscript \textbf{``Can Pakistan reach its electric car target? Adoption, emissions and fiscal costs''}, transferred from \textit{Energy} (manuscript EGY-D-26-31914), for consideration as a research paper in \textit{Transportation Research Part D}.
 
-\textbf{Motivation.} Pakistan's New Energy Vehicle Policy targets a 30\% electric share of new-vehicle sales by 2030, while electric cars were about 2--3\% of car sales in 2025. The country imports most of its petrol, yet its power system runs at less than a third of installed capacity and pays capacity charges on idle plants. Whether, and at what fiscal cost, car electrification can shift transport energy from imported oil to this surplus is an open energy-policy question that existing agent-based models, almost all calibrated to China, Europe or North America, do not answer.
+\textbf{The paper.} Pakistan aims for electric vehicles to make up 30\% of new-vehicle sales by 2030, but they were about 2--3\% of car sales in 2025. I develop an agent-based model in which households compare the total cost of ownership of the cars on sale and form attitudes through friends and owners' real-world energy use, with parameters estimated by approximate Bayesian computation from published evidence and Pakistani sales data. Current conditions give about 6\% electric car sales in 2030, and none of 800 calibrated parameter sets reaches the target. A stand-alone purchase subsidy costs 1.62 million rupees per additional electric car, whereas a levy-funded package with charging and information measures reaches 32\% and avoids 4.8 million tonnes of CO$_2$ by 2040 at about a third of the fiscal cost per tonne. The paper speaks to the journal's interest in the environmental and policy effects of transport technologies, and its lessons apply to other low-ownership, oil-importing markets.
 
-\textbf{What the paper does.} I develop an agent-based model of car-buying households on a social network, with parameters estimated by approximate Bayesian computation from literature priors and Pakistani sales data (the 2026 EV sales share and the split of petrol-car sales). Households compare the total cost of ownership of ten models on sale in Pakistan and form attitudes from friends and from owners' real-world energy use. The model is scaled to the national new-car market to estimate electricity demand, petrol and import savings, net CO$_2$ emissions and fiscal effects to 2040. Posterior predictive runs, a Sobol global sensitivity analysis (about 16,000 parameter combinations), a second opinion model, a 10,000-agent check and hold-out sales data test the robustness of the results.
+\textbf{Corrections made in response to the journal's checklist.}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textit{Title and abstract.} The title is shortened to 12 words and the abstract to 146 words, neither in capitals nor with undefined acronyms. The same title and abstract are entered in the submission system.
+  \item \textit{Acronyms.} Every acronym is defined at first use in the text (for example EV, NEV, ABM, TCO, NEPRA, ODD), none is used in the title, highlights, abstract or keywords, and a Glossary after the keywords defines acronyms and field-specific terms.
+  \item \textit{Highlights.} Five bullets, each of at most 85 characters including spaces and free of acronyms, supplied as a separate editable file.
+  \item \textit{Layout.} The text is double-spaced in 12-point type, pages are numbered, and line numbers have been removed.
+  \item \textit{References.} All references use the author (year) format (Harvard style) consistently.
+  \item \textit{Introduction.} The introduction now states the three research questions and the three novel contributions in its first two paragraphs; the Pakistani background has been shortened and moved after them.
+  \item \textit{Literature review.} The review has been restructured around theory (diffusion of innovations, random utility, the theory of planned behaviour, threshold and averaging models of social influence), gives a critical assessment of the evidence on subsidy cost-effectiveness and of agent-based models, and ends with three research gaps, why filling them matters, and how each links to a research question.
+  \item \textit{Recent transport research.} The review now includes recent work in transportation journals, among them \textit{Transportation Research Part D} (Lundberg et al., 2026; Wen et al., 2026; Bassart-i-Lor\'e and Torren-Peraire, 2026), \textit{Transportation Research Part A} (Manca et al., 2020), \textit{Transport Policy} (Zhu et al., 2026), \textit{Transportation Research Interdisciplinary Perspectives} (Bhardwaj and Axsen, 2025) and the \textit{Journal of Transport Geography} (Pettifor et al., 2017). The Discussion compares the results with these studies.
+  \item \textit{Survey data.} The study uses no self-administered survey. Behavioural parameters are taken from published studies and estimated from published sales data; all data sources are listed in Tables~1 and 2 and Supplementary Tables~S1, S4 and S5, and the code and data are openly available on GitHub.
+  \item \textit{Conclusions.} The Conclusions section is now short and organised under key results, policy implications, and limitations and future research. The limitations now also cover vehicle manufacturing emissions, rebound driving and local air pollution, which are outside the system boundary.
+\end{enumerate}
 
-\textbf{Main findings.} (i) Current conditions give about 6\% EV sales in 2030, and none of 800 calibrated parameter sets reaches 30\%. (ii) A stand-alone Rs~1 million subsidy costs Rs~1.62 million per additional EV, because many subsidised buyers are not additional, whereas a levy-funded package reaches 32\% of sales (above 30\% in 41\% of calibrated parameter sets) and avoids 4.8~Mt of CO$_2$ at about a third of the fiscal cost per tonne. (iii) Charging demand stays below 1\% of current generation and can be supplied from idle capacity; the CO$_2$ savings hold with a combined-margin grid factor and at any grid intensity below about 1,060~g/kWh. (iv) Attitudes and disappointment with real energy use limit what subsidies achieve, under both opinion models.
-
-\textbf{Relation to earlier work.} The attitude mechanism builds on the consumer-network models of Li, Jiao and Tang (2020, \textit{Energy Policy}) and Zhang et al.\ (2022, \textit{Energy}), both cited where it is introduced. The work develops research begun in my unpublished master's thesis (China University of Petroleum (Beijing), 2022), supervised by Prof. Qi Zhang, who has agreed that I publish it as sole author; the model, data, analysis and text are new. The code and data are openly available on GitHub.
-
-The manuscript has about 6,800 words of text, tables and captions, excluding references, with 12 figures, 3 tables and supplementary material. It has not been published and is not under consideration elsewhere. I declare no competing interests. The use of generative AI tools is declared in the manuscript.
+\textbf{Other information.} The work develops research begun in my unpublished master's thesis (China University of Petroleum (Beijing), 2022), supervised by Prof.\ Qi Zhang, who has agreed that I publish it as sole author; the model, data, analysis and text are new. The manuscript has not been published and is not under consideration elsewhere. I declare no competing interests, and the use of generative AI tools is declared in the manuscript.
 
 \textbf{Suggested reviewers} (none has collaborated with me):
-\begin{itemize}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
   \item Dr Milad Mehdizadeh, Norwegian University of Science and Technology, Norway, \texttt{milad.mehdizadeh@ntnu.no} (agent-based models of mobility transitions);
   \item Dr Cristian Domarchi, Newcastle University, UK, \texttt{C.A.Domarchi2@newcastle.ac.uk} (EV demand forecasting and diffusion models);
   \item Dr Wen-Long Shang, Imperial College London, UK, \texttt{wenlong.shang12@imperial.ac.uk} (agent-based models of EV diffusion and charging subsidies);

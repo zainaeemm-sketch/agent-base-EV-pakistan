@@ -1,5 +1,5 @@
 %% =============================================================================
-%% Energy (Elsevier) -- manuscript (Full Length Article, 5,000-7,000 words)
+%% Transportation Research Part D (Elsevier) -- research paper
 %% Class: elsarticle (Elsevier's standard LaTeX template, available on Overleaf)
 %% Reference style: Harvard / author-year (elsarticle-harv.bst)
 %%
@@ -20,19 +20,19 @@
 \usepackage{xltabular}
 \usepackage{enumitem}
 \usepackage{xcolor}
-\usepackage{lineno}
+\usepackage{setspace}
+\doublespacing
 \usepackage[hidelinks]{hyperref}
 \usepackage{xurl}
 
 \graphicspath{{figures/}}
-\linenumbers
 \input{generated/numbers}
 \input{generated/numbers_energy}
 \input{generated/numbers_abc}
 
-\journal{Energy}
+\journal{Transportation Research Part D}
 
-%% Energy uses SINGLE-anonymized review, so author details are shown.
+%% Transportation Research Part D uses single-anonymized review, so author details are shown.
 %% (\anonymoustrue hides them, as needed for double-anonymized journals such as
 %% Case Studies on Transport Policy; see the cstp-v1 branch.)
 \newif\ifanonymous
@@ -42,7 +42,7 @@
 
 \begin{frontmatter}
 
-\title{Can Pakistan reach its electric car target? Adoption, energy, emissions and fiscal outcomes from an agent-based model}
+\title{Can Pakistan reach its electric car target? Adoption, emissions and fiscal costs}
 
 \ifanonymous\else
 %% Sole author. Affiliation follows the thesis copyright letter (CUPB, where the
@@ -57,16 +57,39 @@
 \fi
 
 \begin{abstract}
-Pakistan's New Energy Vehicle Policy targets a 30\% electric share of new-vehicle sales by 2030, but electric cars made up only about 2--3\% of car sales in 2025. This study develops an agent-based model of car-buying households on a small-world network, with parameters estimated by approximate Bayesian computation from literature priors and Pakistani sales data. Households compare the ownership costs of ten models on sale and form attitudes from friends and from owners' real-world energy use. Scaled to the national new-car market, the model estimates electricity demand, petrol savings, net CO$_2$ emissions and fiscal effects to 2040. Under current conditions, electric cars reach \BaseSalesThirty{} of sales in 2030, and none of \AbcAccepted{} calibrated parameter sets reaches the target. A Rs~1 million purchase subsidy raises the 2030 share to \SubOneSalesThirty{} but costs Rs~\SubOneSubPerExtraEV{} million per additional electric car, because many subsidised buyers would have bought one anyway. A package that adds capped charging prices, a 10\% levy on petrol cars, wider home charging and information campaigns reaches \PkgFullSalesThirty{} (above 30\% in \PredPkgReach{} of calibrated sets), saves \PkgFullPetrolSavedCum{} billion litres of petrol (US\$\PkgFullImportSavedCum{} billion of imports) and avoids \PkgFullCOtwoCum{}~Mt of CO$_2$ by 2040, with the levy funding most of the subsidy. Charging then needs about \PkgFullGenShareForty{} of current generation, which idle capacity can supply. Under two opinion models, attitudes are pivotal: disappointment with real energy use limits what subsidies achieve. Car-specific, levy-funded incentives combined with home charging and accurate consumption information offer the most CO$_2$ reduction per rupee.
+Pakistan aims for electric vehicles to make up 30\% of new-vehicle sales by 2030, yet they were about 2--3\% of car sales in 2025. This study develops an agent-based model in which households compare ownership costs and form attitudes through friends and owners' real-world energy use, with parameters estimated by approximate Bayesian computation from published evidence and Pakistani sales data. Under current conditions, electric cars reach \BaseSalesThirty{} of new-car sales in 2030, and no calibrated parameter set meets the target. A 1 million rupee purchase subsidy raises this to \SubOneSalesThirty{} but costs \SubOneSubPerExtraEV{} million rupees per additional electric car. A levy-funded package with cheaper charging, wider home charging and information campaigns reaches \PkgFullSalesThirty{} and avoids \PkgFullCOtwoCum{} million tonnes of CO$_2$ by 2040, using under 1\% of current electricity generation. Levy-funded incentives combined with home charging and accurate consumption information cut emissions at the lowest fiscal cost.
 \end{abstract}
 
 \begin{keyword}
-Electric vehicle adoption \sep Agent-based model \sep Transport energy demand \sep CO$_2$ emissions \sep Fiscal cost \sep Pakistan
+Electric vehicle adoption \sep Agent-based model \sep Approximate Bayesian computation \sep Transport CO$_2$ emissions \sep Fiscal cost \sep Pakistan
 \end{keyword}
 
 \end{frontmatter}
 
 %% Highlights are submitted as a separate editable file: see highlights.tex
+
+\section*{Glossary}
+\begingroup\small\setstretch{1.15}
+\noindent\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Term & Meaning \\
+\midrule
+ABC & Approximate Bayesian computation: estimation of model parameters by keeping the parameter sets whose simulations come closest to observed data \\
+ABM & Agent-based model: a simulation of many interacting decision makers (here, car-buying households) \\
+Additional EV & An electric car bought because of a policy, rather than one the buyer would have bought anyway \\
+Combined margin & Grid emission factor that weights the plants likely to run more, and to be built, when demand rises \\
+Consumption gap & Ratio of an EV's real-world energy use to its rated energy use \\
+EV & Electric vehicle; in this study, a battery-electric car \\
+Logit scale & Parameter of the logit choice model; larger values mean choices depart further from strict cost minimisation \\
+NEPRA & National Electric Power Regulatory Authority (Pakistan) \\
+NEV Policy & Pakistan's New Energy Vehicle Policy 2025--30 \\
+Posterior, prior & Parameter distributions after and before the calibration data are taken into account \\
+Rs & Pakistani rupee (US\$1 $\approx$ Rs~280 in late 2026) \\
+Sobol index & Share of the variance of a model output that is due to one parameter, alone (first order) or with its interactions (total order) \\
+TCO & Total cost of ownership: purchase price plus discounted running costs, net of resale value \\
+\bottomrule
+\end{tabularx}
+\endgroup
 
 \input{sections/introduction}
 \input{sections/literature}
