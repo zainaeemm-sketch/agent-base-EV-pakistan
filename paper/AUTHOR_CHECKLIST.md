@@ -7,7 +7,7 @@ Transferred from *Energy* (EGY-D-26-31914) on 28 December 2026 and adapted to th
 | TR-D requirement | Status |
 |---|---|
 | Title at most 12 words, no capitals, same in text and system | 12 words: "Can Pakistan reach its electric car target? Adoption, emissions and fiscal costs" |
-| Abstract at most 150 words, same in text and system | 146 words, no acronyms (`ABSTRACT_FOR_SUBMISSION_SYSTEM.txt`) |
+| Abstract at most 150 words, same in text and system | 148 words, no acronyms; covers issue, methods and data, findings, policy and research implications (`ABSTRACT_FOR_SUBMISSION_SYSTEM.txt`) |
 | No undefined acronyms in title, highlights, abstract, keywords, text | Defined at first use; Glossary after the keywords |
 | Highlights: 3–5 bullets, at most 85 characters | 5 bullets, 75–83 characters, `Highlights.docx` |
 | Double spacing, page numbers | `setspace` `\doublespacing`, 12 pt; page numbers on; line numbers removed |
